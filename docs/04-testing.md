@@ -115,6 +115,9 @@ public URL. Record the tester's first name (or initials), device and findings.
 | D-06 | Agentic review R-3 | Form could submit via GET without JS (personal data in URL) | Form JS-only, POST safeguard | Fixed |
 | D-07 | Agentic review R-6 | Stale CSS/JS after redeploy (7-day cache, unversioned URLs) | Content-hash query string | Fixed |
 | D-08 | Agentic review R-5 | Infinite marquee could not be paused by keyboard/touch | Pause button | Fixed |
+| D-09 | Student review of the Kazakh version | Name written as «Әлихан» in Kazakh; the student's name in Kazakh is «Алихан» (AI had assumed the Kazakh spelling of the prompt) | Replaced in `kk.json` (15 places), rebuilt and redeployed | Fixed |
+| D-10 | Student review | Project SafeDeal (public team repository) was missing from the Projects page | Added in KK/RU/EN from the repository README, marked as a team project of 3 students | Fixed |
+| D-11 | Student review | Deep Learning course project (parking occupancy detection, folder `Project_Parking` in the Deep-Learning repository) was missing | Added from its README / `model_metadata.json` (YOLO11n, CNRPark+EXT, test mAP50 0.99) | Fixed |
 
 ## 7. Security and dependability review
 

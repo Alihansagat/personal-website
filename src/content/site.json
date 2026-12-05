@@ -109,6 +109,14 @@
       "repo": "https://github.com/Alihansagat/Near"
     },
     {
+      "id": "safedeal",
+      "repo": "https://github.com/Alihansagat/SafeDeal"
+    },
+    {
+      "id": "parking",
+      "repo": "https://github.com/Alihansagat/Deep-Learning/tree/main/Project_Parking"
+    },
+    {
       "id": "dl",
       "repo": "https://github.com/Alihansagat/Deep-Learning"
     }

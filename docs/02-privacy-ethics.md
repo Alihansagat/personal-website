@@ -10,7 +10,7 @@ missing in any language (`src/build.py` + `tests/check_site.py`, test A-01).
 |---|---|---|---|---|---|---|
 | Home | Name, programme, year, internship, short intro, key stats, CTA | Author's CV | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Education | KBTU, Information Systems (English-taught), 3rd year (enrolled 2024), state scholarship, Daryn specialized school (gold medal), 10 subjects with descriptions | Author / KBTU curriculum | Alikhan Sagat | ✓ | ✓ | ✓ |
-| Projects | Qadam AI, Tanda, AVALAND, Near, Deep Learning coursework (MLP/CNN on Fashion-MNIST, CIFAR-10); skills list. Descriptions taken from each repository README | Author's public GitHub repositories | Alikhan Sagat | ✓ | ✓ | ✓ |
+| Projects | Qadam AI, Tanda, AVALAND, Near, SafeDeal (team project of 3 students), parking occupancy detection (Deep Learning course project; public CNRPark+EXT data, ODbL, credited in its repository), Deep Learning coursework (MLP/CNN on Fashion-MNIST, CIFAR-10); skills list. Descriptions taken from each repository README | Author's public GitHub repositories | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Activities | Big City Lights club (vice-president), KBTU CUP organization, volunteering, Mars Rover project 2018, Work and Travel USA 2026, hobbies | Author | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Plans | Internship at Kimanage, career direction (ML / AI engineering), study plans, languages | Author | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Contact | GitHub, LinkedIn, e-mail, contact form, privacy statement | Author | Alikhan Sagat | ✓ | ✓ | ✓ |

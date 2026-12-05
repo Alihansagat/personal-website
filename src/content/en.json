@@ -184,7 +184,7 @@
     },
     "projects": {
       "title": "Projects — Alikhan Sagat",
-      "description": "Projects by Alikhan Sagat: Qadam AI, Tanda, AVALAND, Near and deep-learning coursework, plus skills in Python, SQL, JavaScript and machine-learning frameworks.",
+      "description": "Projects by Alikhan Sagat: Qadam AI, Tanda, AVALAND, Near, SafeDeal, a parking-occupancy detector and deep-learning coursework, plus skills in Python, SQL, JavaScript and machine-learning frameworks.",
       "h1": "Projects",
       "lead": "Things I have built. Every card links to a public GitHub repository.",
       "view_repo": "View on GitHub",
@@ -223,6 +223,24 @@
             "Flutter",
             "Django",
             "PostgreSQL"
+          ]
+        },
+        "safedeal": {
+          "name": "SafeDeal",
+          "summary": "Team project (3 students): an escrow web platform for safe online purchases — the buyer's money is held until both sides confirm the deal. JWT login, deal tracking, ratings and disputes. Django REST Framework + Angular.",
+          "tags": [
+            "Django REST",
+            "Angular",
+            "JWT"
+          ]
+        },
+        "parking": {
+          "name": "Parking occupancy detection",
+          "summary": "Deep Learning course project: detects parking spaces in camera images and classifies each as free or busy. YOLO11n fine-tuned on a 1,600-image subset of the public CNRPark+EXT dataset in four controlled experiments; test mAP50 = 0.99, mAP50-95 = 0.76.",
+          "tags": [
+            "YOLO11",
+            "Computer vision",
+            "Course project"
           ]
         },
         "dl": {
