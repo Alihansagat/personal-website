@@ -67,6 +67,7 @@
     function sync() {
       var light = doc.getAttribute('data-theme') === 'light';
       if (meta) meta.setAttribute('content', light ? '#f6f5fb' : '#08070f');
+      if (btn) btn.setAttribute('aria-pressed', light ? 'true' : 'false');
     }
     sync();
     if (!btn) return;
@@ -232,6 +233,18 @@
   }
 
   /* ---------- animated stat counters ---------- */
+  /* ---------- pause/play for the skills marquee (WCAG 2.2.2) ---------- */
+  function initMarqueeToggle() {
+    var btn = document.querySelector('.marquee-toggle');
+    var marquee = document.querySelector('.marquee');
+    if (!btn || !marquee) return;
+    btn.addEventListener('click', function () {
+      var paused = marquee.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      btn.textContent = btn.getAttribute(paused ? 'data-label-play' : 'data-label-pause');
+    });
+  }
+
   function initCounters() {
     var nums = document.querySelectorAll('[data-count]');
     if (!nums.length || reducedMotion() || !('IntersectionObserver' in window)) return;
@@ -401,7 +414,7 @@
       var address = emailAddress();
       var name = fields.name.value.trim();
       var from = fields.email.value.trim();
-      var subject = (form.getAttribute('data-mail-subject') || '{name}').replace('{name}', name);
+      var subject = (form.getAttribute('data-mail-subject') || '{name}').split('{name}').join(name);
       var body = fields.message.value.trim() + '\n\n— ' + (form.getAttribute('data-mail-from') || 'From') + ': ' + name + ' <' + from + '>';
       setStatus(msg('success'), 'success');
       if (address) {
@@ -419,6 +432,7 @@
     initReveal();
     initAurora();
     initCounters();
+    initMarqueeToggle();
     initTilt();
     initCursorGlow();
     initEmail();

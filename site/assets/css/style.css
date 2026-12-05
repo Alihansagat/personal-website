@@ -825,7 +825,9 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: var(--space-2);
   animation: marquee 55s linear infinite;
 }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
 .chip-skill {
   font-family: var(--font-mono);
   font-size: 0.95rem;
@@ -924,7 +926,6 @@ a:hover { text-decoration-thickness: 2px; }
 .lang-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
 .activity, .hobby, .lang-card { height: 100%; }
 .activity p:not(.card-kicker), .hobby p { color: var(--text-soft); }
-.hobby { text-align: left; }
 
 .lang-card h3 { margin-bottom: var(--space-1); }
 .lang-level { color: var(--muted); margin-bottom: var(--space-4); }
@@ -1153,3 +1154,12 @@ a:hover { text-decoration-thickness: 2px; }
   .js .reveal { opacity: 1; translate: none; }
   .gradient-text, .stat-num { -webkit-text-fill-color: #000; background: none; }
 }
+
+/* Marquee pause control (review R-5, WCAG 2.2.2) */
+.marquee-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.marquee-toggle {
+  font: inherit; font-size: .8rem; color: var(--muted); background: transparent;
+  border: 1px solid var(--border-strong); border-radius: 999px; padding: .35rem .9rem; cursor: pointer;
+}
+.marquee-toggle:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }

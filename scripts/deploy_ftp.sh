@@ -24,7 +24,7 @@ count=0
 while IFS= read -r -d '' f; do
   rel="${f#./}"
   echo "↑ $rel"
-  curl --silent --show-error --fail --ssl --netrc-file "$NETRC" --ftp-create-dirs \
+  curl --silent --show-error --fail --ssl-reqd --netrc-file "$NETRC" --ftp-create-dirs \
        -T "$f" "ftp://$FTP_HOST/$REMOTE_DIR/$rel"
   count=$((count+1))
 done < <(find . -type f ! -name '.DS_Store' -print0)

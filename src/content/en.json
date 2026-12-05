@@ -21,11 +21,13 @@
     "home_aria": "home page",
     "new_tab": "(opens in a new tab)",
     "footer_tagline": "Information Systems student at KBTU, working with data and AI.",
-    "footer_made": "Hand-built with Python, HTML, CSS and JavaScript. No cookies, no trackers.",
+    "footer_made": "Built with an AI coding assistant (Claude Code), reviewed by me · Python, HTML, CSS, JavaScript · no trackers.",
     "footer_links_title": "Elsewhere",
     "footer_pages_title": "Pages",
     "privacy": "Privacy",
-    "back_to_top": "Back to top"
+    "back_to_top": "Back to top",
+    "anim_pause": "Pause animation",
+    "anim_play": "Play animation"
   },
   "nav": {
     "home": "Home",
@@ -398,10 +400,10 @@
       "mail_from": "From",
       "privacy_title": "Privacy",
       "privacy": [
-        "This site does not use cookies, analytics or third-party scripts.",
-        "The only thing stored in your browser is your language and theme choice (localStorage).",
+        "This site itself sets no cookies and uses no analytics or third-party scripts.",
+        "Your browser stores only your language and theme choice (localStorage).",
         "The contact form does not send data anywhere — it opens your own e-mail application.",
-        "The hosting provider InfinityFree may keep standard server logs."
+        "The free hosting provider InfinityFree runs a security check that requires JavaScript and sets one technical cookie (__test), and it may keep standard server logs."
       ]
     }
   },

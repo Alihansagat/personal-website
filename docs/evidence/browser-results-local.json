@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:51177",
-  "date": "2026-12-05T18:51:25.743Z",
+  "base": "http://localhost:51383",
+  "date": "2026-12-05T19:10:36.417Z",
   "results": [
     {
       "id": "B-01",
@@ -60,13 +60,13 @@
       "id": "B-10",
       "name": "Without JavaScript all content is visible and root shows 3 language links",
       "result": "PASS",
-      "detail": "{\"len\":2235,\"hidden\":0,\"links\":15,\"rootLinks\":3}"
+      "detail": "{\"len\":2234,\"hidden\":0,\"links\":15,\"rootLinks\":3}"
     },
     {
       "id": "B-11",
       "name": "No JavaScript errors in console across the run",
-      "result": "FAIL",
-      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      "result": "PASS",
+      "detail": ""
     }
   ]
 }

@@ -102,7 +102,7 @@ def section(sid: str, title: str, body: str, lead: str = "", cls: str = "") -> s
 def page_hero(ctx: dict, h1: str, lead: str) -> str:
     return (
         '<section class="page-hero"><div class="container">'
-        f'<p class="eyebrow reveal"><span aria-hidden="true">~/</span>{e(ctx["page"])}</p>'
+        f'<p class="eyebrow reveal" aria-hidden="true" lang="en">~/{e(ctx["page"])}</p>'
         f'<h1 class="page-title reveal">{e(h1)}</h1>'
         f'<p class="lead reveal">{e(lead)}</p>'
         "</div></section>"
@@ -132,6 +132,9 @@ def facts(items) -> str:
 # --------------------------------------------------------------------------
 # Document shell
 # --------------------------------------------------------------------------
+ASSET_VERSION = "dev"  # set by build.py to a content hash of style.css + main.js (cache busting)
+
+
 def document(*, lang: str, title: str, description: str, assets: str, head_links: str,
              body: str, data_page: str, og_locale: str, og_url: str) -> str:
     return f"""<!doctype html>
@@ -151,8 +154,8 @@ def document(*, lang: str, title: str, description: str, assets: str, head_links
 <meta property="og:url" content="{e(og_url)}">
 {head_links}
 <link rel="icon" href="{e(assets)}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{e(assets)}assets/css/style.css">
-<script src="{e(assets)}assets/js/main.js"></script>
+<link rel="stylesheet" href="{e(assets)}assets/css/style.css?v={ASSET_VERSION}">
+<script src="{e(assets)}assets/js/main.js?v={ASSET_VERSION}"></script>
 </head>
 <body>
 {body}
@@ -239,7 +242,7 @@ def header(ctx: dict) -> str:
         + f'<ul class="nav-list">{nav_items(ctx, "nav-link")}</ul></nav>'
         + '<div class="header-actions">'
         + lang_switcher(ctx)
-        + f'<button class="icon-btn theme-toggle" type="button" aria-label="{e(c["theme_label"])}">'
+        + f'<button class="icon-btn theme-toggle" type="button" aria-pressed="false" aria-label="{e(c["theme_label"])}">'
         + icon("sun", "icon icon-sun") + icon("moon", "icon icon-moon") + "</button>"
         + f'<button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" '
         + f'aria-label="{e(c["menu_open"])}" data-label-open="{e(c["menu_open"])}" data-label-close="{e(c["menu_close"])}">'
@@ -315,7 +318,7 @@ def page_home(ctx: dict) -> str:
 
     stats_vals = ctx["stats"]
     stats = "".join(
-        f'<li class="stat card reveal"><span class="stat-num" data-count="{e(v)}">{e(v)}</span>'
+        f'<li class="stat card reveal"><span class="stat-num" aria-hidden="true" data-count="{e(v)}">{e(v)}</span><span class="visually-hidden">{e(v)}</span>'
         f'<span class="stat-label">{e(p["stats"][k])}</span></li>'
         for k, v in stats_vals
     )
@@ -339,7 +342,7 @@ def page_home(ctx: dict) -> str:
     for i, pg in enumerate(site["pages"][1:], start=1):
         cards.append(
             f'<li class="reveal"><a class="card card-link tilt" href="{e(pg["file"])}">'
-            f'<span class="card-index" aria-hidden="true">0{i}</span>'
+            f'<span class="card-index" aria-hidden="true">{i:02d}</span>'
             f'<span class="card-icon">{icon(pg["icon"])}</span>'
             f'<h3>{e(t["nav"][pg["id"]])}</h3><p>{e(p["explore"][pg["id"]])}</p>'
             f'<span class="card-cta">{e(p["explore_cta"])}{icon("arrow")}</span></a></li>'
@@ -351,7 +354,8 @@ def page_home(ctx: dict) -> str:
     dup = "".join(f'<li class="chip chip-skill" aria-hidden="true">{e(s)}</li>' for s in all_skills * 3)
     skills = (
         '<section class="section marquee-section" aria-labelledby="skills-title">'
-        f'<div class="container"><h2 id="skills-title" class="section-kicker reveal">{e(p["skills_title"])}</h2></div>'
+        f'<div class="container marquee-head"><h2 id="skills-title" class="section-kicker reveal">{e(p["skills_title"])}</h2>'
+        f'<button class="marquee-toggle js-only" type="button" aria-pressed="false" data-label-pause="{e(t["common"]["anim_pause"])}" data-label-play="{e(t["common"]["anim_play"])}">{e(t["common"]["anim_pause"])}</button></div>'
         f'<div class="marquee"><ul class="marquee-track">{real}{dup}</ul></div></section>'
     )
     return hero + stats_html + now_html + explore + skills
@@ -506,7 +510,7 @@ def page_contact(ctx: dict) -> str:
 
     err = p["errors"]
     form = (
-        f'<form class="contact-form card reveal" id="contact-form" novalidate '
+        f'<form class="contact-form card reveal js-only" id="contact-form" method="post" action="#" novalidate '
         f'data-msg-name-required="{e(err["name_required"])}" data-msg-name-short="{e(err["name_short"])}" '
         f'data-msg-email-required="{e(err["email_required"])}" data-msg-email-invalid="{e(err["email_invalid"])}" '
         f'data-msg-message-required="{e(err["message_required"])}" data-msg-message-short="{e(err["message_short"])}" '
@@ -525,7 +529,7 @@ def page_contact(ctx: dict) -> str:
         '<p class="field-error" id="cf-email-error"></p></div>'
         '<div class="field">'
         f'<label for="cf-message">{e(p["message_label"])}</label>'
-        '<textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="1500" aria-describedby="cf-message-error"></textarea>'
+        '<textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="1000" aria-describedby="cf-message-error"></textarea>'
         '<p class="field-error" id="cf-message-error"></p></div>'
         f'<button class="btn btn-primary btn-submit" type="submit">{icon("send")}<span>{e(p["submit"])}</span></button>'
         '<p class="form-status" role="status" aria-live="polite"></p>'

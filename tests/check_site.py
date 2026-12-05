@@ -23,6 +23,8 @@ PAGES = ["index", "education", "projects", "activities", "plans", "contact"]
 ALLOWED_EXTERNAL = {"github.com", "www.github.com", "linkedin.com", "www.linkedin.com"}
 KAZAKH_LETTERS = set("әғқңөұүһіӘҒҚҢӨҰҮҺІ")
 MAX_PAGE_BYTES = 150 * 1024
+MSG_KEYS = ["data-msg-name-required", "data-msg-name-short", "data-msg-email-required", "data-msg-email-invalid",
+            "data-msg-message-required", "data-msg-message-short", "data-msg-summary"]
 
 
 class Doc(HTMLParser):
@@ -169,6 +171,8 @@ def main() -> int:
         d = parse(f)
         for a in d.find("a"):
             u = urlparse(a.get("href", ""))
+            if u.scheme == "javascript":
+                errs.append(f"{f.name}: javascript: URL")
             if u.scheme in ("http", "https"):
                 if u.netloc not in ALLOWED_EXTERNAL:
                     errs.append(f"{f.name}: host {u.netloc}")
@@ -216,11 +220,14 @@ def main() -> int:
             if i not in labels:
                 errs.append(f"{l}: field {i} has no label")
         form = forms[0]
-        for key in ("data-msg-required", "data-msg-email"):
-            if not any(k.startswith("data-msg") for k in form):
-                errs.append(f"{l}: no localized messages")
-                break
-    check("A-08", "Contact form fields have labels and localized validation messages", not errs, "; ".join(errs))
+        for key in MSG_KEYS:
+            if not form.get(key, "").strip():
+                errs.append(f"{l}: missing {key}")
+    for key in MSG_KEYS:
+        vals = {l: docs[(l, "contact")].find("form")[0].get(key) for l in LANGS if docs[(l, "contact")].find("form")}
+        if len(set(vals.values())) != len(vals):
+            errs.append(f"{key} not translated (same text in several languages)")
+    check("A-08", "Contact form fields have labels; 7 validation messages present and different in KK/RU/EN", not errs, "; ".join(errs))
 
     # A-09 privacy
     errs = []
@@ -253,10 +260,13 @@ def main() -> int:
     check("A-11", "Every page (HTML+CSS+JS) < 150 KB", not heavy, "; ".join(heavy) or f"largest {biggest/1024:.1f} KB")
 
     # A-12 security headers + CSP covers inline scripts
-    ht = (SITE / ".htaccess").read_text(encoding="utf-8")
+    ht = "\n".join(line for line in (SITE / ".htaccess").read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("#"))
     errs = []
+    for f in html_files:
+        if re.search(r"<[^>]+\sstyle=", f.read_text(encoding="utf-8")):
+            errs.append(f"style attribute in {f.name} (blocked by CSP)")
     for h in ("Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"):
-        if h not in ht:
+        if not re.search(rf"^\s*Header\s+always\s+set\s+{h}\b", ht, re.M):
             errs.append(f"missing {h}")
     hashes = set()
     for f in html_files:
@@ -284,7 +294,10 @@ def main() -> int:
     # A-14 404 page trilingual
     d404 = parse(SITE / "404.html")
     langs404 = {a.get("lang") for t, a in d404.tags if a.get("lang")}
-    check("A-14", "404 page contains all three languages and links home", {"kk", "ru", "en"} <= langs404, f"langs: {sorted(x for x in langs404 if x)}")
+    home_links = {a.get("href") for a in d404.find("a")}
+    missing_home = [l for l in LANGS if f"/{l}/index.html" not in home_links and f"/{l}/" not in home_links]
+    check("A-14", "404 page contains all three languages and links to each home page", {"kk", "ru", "en"} <= langs404 and not missing_home,
+          f"langs: {sorted(x for x in langs404 if x)}; missing home links: {missing_home}")
 
     return report()
 

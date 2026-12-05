@@ -27,7 +27,7 @@ if (!base) {
   server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     let f = path.join(site, p);
-    if (!f.startsWith(site)) { res.writeHead(403).end(); return; }
+    if (f !== site && !f.startsWith(site + path.sep)) { res.writeHead(403).end(); return; }
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
     if (!fs.existsSync(f)) { res.writeHead(404, { "content-type": TYPES[".html"] }); fs.createReadStream(path.join(site, "404.html")).pipe(res); return; }
     res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" });
@@ -45,7 +45,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const page = await browser.newPage();
 const consoleErrors = [];
 page.on("pageerror", (e) => consoleErrors.push(String(e)));
-page.on("console", (m) => { if (m.type() === "error" && !page.url().includes("does-not-exist")) consoleErrors.push(`${page.url()}: ${m.text()}`); });
+page.on("console", (m) => { const src = m.location()?.url || ""; if (m.type() === "error" && !src.includes("does-not-exist")) consoleErrors.push(`${src}: ${m.text()}`); });
 
 // B-01 axe-core on all 18 pages (desktop) — serious/critical violations
 {
@@ -54,6 +54,9 @@ page.on("console", (m) => { if (m.type() === "error" && !page.url().includes("do
   let total = 0;
   for (const l of LANGS) for (const p of PAGES) {
     await page.goto(`${base}/${l}/${p}.html`, { waitUntil: "networkidle0" });
+    // finish scroll-reveal transitions first, otherwise axe measures half-faded text (flaky contrast results)
+    await page.evaluate(() => document.querySelectorAll(".reveal").forEach((e) => e.classList.add("is-visible")));
+    await new Promise((r) => setTimeout(r, 900));
     await page.evaluate(axeSource);
     const r = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] })).violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length })));
     total += r.length;
@@ -180,11 +183,28 @@ page.on("console", (m) => { if (m.type() === "error" && !page.url().includes("do
   const p3 = await ctx.newPage();
   await p3.setJavaScriptEnabled(false);
   await p3.goto(`${base}/en/education.html`, { waitUntil: "networkidle0" });
-  const vis = await p3.evaluate(() => { const m = document.querySelector("main"); const hidden = [...m.querySelectorAll("*")].filter((e) => getComputedStyle(e).opacity === "0").length; return { len: m.innerText.length, hidden, links: document.querySelectorAll("nav a").length }; });
+  const vis = await p3.evaluate(() => { const m = document.querySelector("main"); if (!m) return { len: 0, hidden: -1, links: 0, note: "no <main>: " + document.title + " " + document.body.innerText.slice(0, 80) }; const hidden = [...m.querySelectorAll("*")].filter((e) => getComputedStyle(e).opacity === "0").length; return { len: m.innerText.length, hidden, links: document.querySelectorAll("nav a").length }; });
   await p3.goto(`${base}/`, { waitUntil: "networkidle0" });
   const rootLinks = await p3.$$eval("a[hreflang]", (as) => as.length);
   await ctx.close();
   record("B-10", "Without JavaScript all content is visible and root shows 3 language links", vis.len > 500 && vis.hidden === 0 && rootLinks >= 3, JSON.stringify({ ...vis, rootLinks }));
+}
+
+// B-12 (deployed only) HTTPS, HTTP→HTTPS redirect, security headers, cookies
+if (process.argv[2]) {
+  const resp = await page.goto(`${base}/en/index.html`, { waitUntil: "networkidle0" });
+  const h = resp.headers();
+  const need = ["content-security-policy", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy", "strict-transport-security"];
+  const missing = need.filter((k) => !h[k]);
+  const cookies = (await page.cookies()).map((c) => `${c.name} (${c.domain})`);
+  let redirect = "n/a";
+  try {
+    const r2 = await page.goto(base.replace("https://", "http://") + "/en/index.html", { waitUntil: "networkidle0" });
+    redirect = page.url().startsWith("https://") ? "→ https" : `stays ${page.url()}`;
+  } catch (e) { redirect = String(e).slice(0, 80); }
+  record("B-12", "Deployed: HTTPS, HTTP redirects to HTTPS, security headers present; cookies recorded",
+    base.startsWith("https://") && missing.length === 0 && redirect === "→ https",
+    `missing headers: [${missing.join(", ")}]; http ${redirect}; cookies: [${cookies.join(", ")}]; server: ${h.server || "?"}`);
 }
 
 // B-11 no console errors on all pages

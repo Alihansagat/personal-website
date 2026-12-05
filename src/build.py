@@ -13,6 +13,7 @@ library only.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -98,6 +99,10 @@ def check_references(site: dict, langs: dict[str, dict]) -> None:
     missing += [f"plans.languages.{l['id']}" for l in site["spoken_languages"] if l["id"] not in t["pages"]["plans"]["languages"]]
     if missing:
         raise BuildError("site.json references keys that have no text: " + ", ".join(missing))
+    urls = list(site["links"].values()) + [p["repo"] for p in site["projects"]] + [site["base_url"]]
+    insecure = [u for u in urls if not u.startswith("https://")]
+    if insecure:
+        raise BuildError("only https:// URLs are allowed in site.json: " + ", ".join(insecure))
 
 
 def compute_stats(site: dict) -> list[tuple[str, int]]:
@@ -160,6 +165,10 @@ def write(path: Path, text: str) -> None:
 def main() -> int:
     try:
         site = load_site()
+        digest = hashlib.sha256()
+        for asset in ("assets/css/style.css", "assets/js/main.js"):
+            digest.update((OUT / asset).read_bytes())
+        T.ASSET_VERSION = digest.hexdigest()[:8]
         langs = {lang: load_content(lang) for lang in site["languages"]}
         check_keys(langs)
         check_references(site, langs)
@@ -182,14 +191,18 @@ def main() -> int:
         print(f"BUILD FAILED: {exc}", file=sys.stderr)
         return 1
 
+    # Remove generated pages that are no longer produced (e.g. a page removed from site.json).
+    for lang in site["languages"]:
+        for stale in (OUT / lang).glob("*.html"):
+            if stale not in outputs:
+                stale.unlink()
+                print(f"  removed stale {stale.relative_to(ROOT)}")
     for path, text in outputs.items():
         write(path, text)
     total = sum(len(t.encode("utf-8")) for t in outputs.values())
     print(f"Built {len(outputs)} files into {OUT.relative_to(ROOT)}/ ({total / 1024:.1f} KB)")
     for path in sorted(outputs):
         print(f"  {path.relative_to(ROOT)}")
-    if "example.com" in site["base_url"]:
-        print("NOTE: site.json base_url is still a placeholder; set the real HTTPS address before deploying.")
     return 0
 
 
