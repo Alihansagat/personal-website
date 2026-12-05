@@ -2,21 +2,24 @@
 classDiagram
     direction LR
     class ContentJSON {
-        <<data: src/content/{kk,ru,en}.json>>
+        <<data>>
+        file: src/content/LANG.json  (LANG = kk, ru, en)
         meta: lang, label, dir
         nav: page labels
         pages: home, education, projects, activities, plans, contact
         ui: buttons, form messages, footer
     }
     class SiteConfig {
-        <<data: src/content/site.json>>
+        <<data>>
+        file: src/content/site.json
         pages: list of page ids
         links: github, linkedin
         email_parts: user, domain
         projects: repo URLs (language-independent)
     }
     class Builder {
-        <<src/build.py>>
+        <<module>>
+        file: src/build.py
         +load_content(lang) dict
         +check_keys(langs) void
         +render_page(lang, page) str
@@ -26,7 +29,8 @@ classDiagram
         +main() void
     }
     class Templates {
-        <<src/templates.py>>
+        <<module>>
+        file: src/templates.py
         +layout(ctx, body) str
         +header(ctx) str
         +footer(ctx) str
@@ -38,17 +42,19 @@ classDiagram
         +page_contact(ctx) str
     }
     class StaticSite {
-        <<output: site/>>
+        <<output>>
+        folder: site/
         index.html
-        kk/*.html
-        ru/*.html
-        en/*.html
+        kk/ pages x6
+        ru/ pages x6
+        en/ pages x6
         404.html
         sitemap.xml
         .htaccess
     }
     class MainJS {
-        <<site/assets/js/main.js>>
+        <<script>>
+        file: site/assets/js/main.js
         +initTheme()
         +initMenu()
         +initLangSwitch()
@@ -58,12 +64,14 @@ classDiagram
         +initContactForm()
     }
     class StyleCSS {
-        <<site/assets/css/style.css>>
-        design tokens (custom properties)
+        <<stylesheet>>
+        file: site/assets/css/style.css
+        design tokens - custom properties
         layout, components, motion
     }
     class Checker {
-        <<tests/check_site.py>>
+        <<test>>
+        file: tests/check_site.py
         +test_keys_match()
         +test_lang_attr()
         +test_links()

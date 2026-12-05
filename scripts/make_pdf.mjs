@@ -64,7 +64,7 @@ if (!document.querySelector(".mermaid")) document.body.dataset.ready = 1;</scrip
 
 const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
 const pg = await browser.newPage();
-pg.on("console", (m) => { if (m.type() === "error") console.error("page:", m.text()); });
+pg.on("console", async (m) => { if (m.type() === "error") console.error("page:", m.text(), await Promise.all(m.args().map((a) => a.evaluate((x) => (x && x.message) || String(x)).catch(() => "")))); });
 await pg.setContent(page, { waitUntil: "load" });
 await pg.waitForSelector("body[data-ready]", { timeout: 60000 });
 await pg.pdf({ path: out, format: "A4", printBackground: true, displayHeaderFooter: true,
