@@ -1,0 +1,19 @@
+%% Sitemap — Alikhan Sagat personal website
+flowchart TD
+    root["/ (index.html)<br/>language entry + redirect"]
+    root --> kk["/kk/"]
+    root --> ru["/ru/"]
+    root --> en["/en/"]
+    nf["/404.html<br/>trilingual error page"]
+    subgraph lang["Each language folder (kk, ru, en) has the same 6 pages"]
+        home["index.html<br/>Home"]
+        edu["education.html<br/>Education + subjects"]
+        proj["projects.html<br/>Projects + skills"]
+        act["activities.html<br/>Hobbies, achievements, extracurricular"]
+        plans["plans.html<br/>Future plans"]
+        contact["contact.html<br/>Links, form, privacy"]
+        home --- edu --- proj --- act --- plans --- contact
+    end
+    kk --> home
+    ru --> home
+    en --> home

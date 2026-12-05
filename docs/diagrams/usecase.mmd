@@ -1,0 +1,20 @@
+%% Use-case diagram (Mermaid flowchart notation)
+flowchart LR
+    visitor(("Visitor"))
+    teacher(("Teacher / TA"))
+    owner(("Site owner"))
+    subgraph System["Personal website"]
+        uc1(["View introduction"])
+        uc2(["Switch language KK/RU/EN"])
+        uc3(["Read education & subjects"])
+        uc4(["Browse projects & open repo"])
+        uc5(["Read activities & plans"])
+        uc6(["Send message via contact form"])
+        uc7(["Toggle light/dark theme"])
+        uc8(["Edit content JSON & rebuild"])
+        uc9(["Deploy via FTP / File Manager"])
+    end
+    visitor --> uc1 & uc2 & uc3 & uc4 & uc5 & uc6 & uc7
+    teacher --> uc1 & uc2 & uc3
+    owner --> uc8 & uc9
+    uc6 -. "include: validate input" .-> uc6

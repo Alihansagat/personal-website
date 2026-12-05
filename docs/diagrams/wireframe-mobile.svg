@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 640" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <title>Low-fidelity wireframes — mobile (375 px): page and opened menu</title>
+  <rect width="520" height="640" fill="#fff"/>
+  <!-- phone 1: page -->
+  <g fill="none" stroke="#333" stroke-width="1.5">
+    <rect x="10" y="10" width="230" height="620" rx="18"/>
+    <rect x="22" y="30" width="206" height="36"/>
+    <rect x="30" y="38" width="30" height="20" rx="10"/>
+    <rect x="140" y="38" width="48" height="20" rx="10"/>
+    <rect x="196" y="38" width="24" height="20"/>
+    <rect x="22" y="78" width="206" height="150"/>
+    <line x1="22" y1="78" x2="228" y2="228"/><line x1="228" y1="78" x2="22" y2="228"/>
+    <rect x="22" y="238" width="206" height="110"/>
+    <rect x="32" y="310" width="90" height="28" rx="14"/>
+    <rect x="22" y="358" width="100" height="56"/><rect x="128" y="358" width="100" height="56"/>
+    <rect x="22" y="424" width="206" height="80"/>
+    <rect x="22" y="514" width="206" height="80"/>
+    <rect x="22" y="602" width="206" height="18"/>
+  </g>
+  <g fill="#333">
+    <text x="36" y="52">AS</text><text x="146" y="52">ENG ▾</text><text x="201" y="52">☰</text>
+    <text x="70" y="158">Portrait / mark</text>
+    <text x="32" y="260" font-weight="bold" font-size="15">Name (H1)</text>
+    <text x="32" y="280">Programme · role</text><text x="32" y="297">Intro…</text>
+    <text x="45" y="328">CTA</text>
+    <text x="40" y="390">Stat</text><text x="146" y="390">Stat</text>
+    <text x="32" y="446">Card (stacked)</text><text x="32" y="536">Card (stacked)</text>
+    <text x="70" y="615" font-size="10">Footer</text>
+  </g>
+  <!-- phone 2: menu open -->
+  <g fill="none" stroke="#333" stroke-width="1.5">
+    <rect x="280" y="10" width="230" height="620" rx="18"/>
+    <rect x="292" y="30" width="206" height="36"/>
+    <rect x="292" y="66" width="206" height="300" fill="#eee"/>
+    <rect x="304" y="320" width="182" height="30" rx="15"/>
+  </g>
+  <g fill="#333">
+    <text x="306" y="52">AS</text><text x="470" y="52">✕</text>
+    <text x="306" y="98" font-size="15">Home</text><text x="306" y="134" font-size="15">Education</text>
+    <text x="306" y="170" font-size="15">Projects</text><text x="306" y="206" font-size="15">Activities</text>
+    <text x="306" y="242" font-size="15">Plans</text><text x="306" y="278" font-size="15">Contact</text>
+    <text x="340" y="340">ҚАЗ | РУС | ENG</text>
+    <text x="300" y="400">Menu button: aria-expanded,</text>
+    <text x="300" y="416">Esc closes, focus returns</text>
+  </g>
+</svg>

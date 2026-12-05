@@ -1,0 +1,28 @@
+%% Sequence diagram — visitor opens the site and switches language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant H as InfinityFree (HTTPS)
+    participant JS as main.js
+    participant LS as localStorage
+
+    V->>B: Open https://<subdomain>/
+    B->>H: GET /index.html
+    H-->>B: language entry page (links to /kk/, /ru/, /en/)
+    B->>JS: run inline redirect
+    JS->>LS: read "lang"
+    alt saved language exists
+        LS-->>JS: "ru"
+    else no saved language
+        JS->>B: navigator.languages
+        B-->>JS: e.g. ["kk-KZ","ru"] → "kk" (fallback "en")
+    end
+    JS->>B: location.replace("/kk/")
+    B->>H: GET /kk/index.html
+    H-->>B: page with lang="kk", hreflang alternates
+    V->>B: Click "РУС" in the language switcher on /kk/projects.html
+    B->>JS: click handler
+    JS->>LS: setItem("lang","ru")
+    B->>H: GET /ru/projects.html (same page, other language)
+    H-->>B: page with lang="ru"
+    B-->>V: Same page shown in Russian

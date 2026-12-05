@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>Low-fidelity wireframe — desktop (1440 px)</title>
+  <rect width="800" height="620" fill="#fff"/>
+  <g fill="none" stroke="#333" stroke-width="1.5">
+    <rect x="10" y="10" width="780" height="600" rx="6"/>
+    <!-- header -->
+    <rect x="20" y="20" width="760" height="44"/>
+    <rect x="30" y="30" width="40" height="24" rx="12"/>
+    <rect x="300" y="33" width="300" height="18" stroke-dasharray="4 3"/>
+    <rect x="620" y="30" width="110" height="24" rx="12"/>
+    <circle cx="755" cy="42" r="12"/>
+    <!-- hero -->
+    <rect x="20" y="78" width="470" height="230"/>
+    <rect x="510" y="78" width="270" height="230"/>
+    <line x1="510" y1="78" x2="780" y2="308"/><line x1="780" y1="78" x2="510" y2="308"/>
+    <rect x="40" y="250" width="130" height="34" rx="17"/>
+    <rect x="185" y="250" width="130" height="34" rx="17"/>
+    <!-- stats -->
+    <rect x="20" y="322" width="180" height="70"/><rect x="213" y="322" width="180" height="70"/>
+    <rect x="406" y="322" width="180" height="70"/><rect x="600" y="322" width="180" height="70"/>
+    <!-- cards -->
+    <rect x="20" y="406" width="245" height="140"/><rect x="277" y="406" width="245" height="140"/><rect x="535" y="406" width="245" height="140"/>
+    <!-- footer -->
+    <rect x="20" y="560" width="760" height="40"/>
+  </g>
+  <g fill="#333">
+    <text x="38" y="47">AS</text>
+    <text x="355" y="47">Home · Education · Projects · Activities · Plans · Contact</text>
+    <text x="632" y="47">ҚАЗ | РУС | ENG</text>
+    <text x="749" y="47">◐</text>
+    <text x="40" y="110" font-size="20" font-weight="bold">Name (H1)</text>
+    <text x="40" y="140">Programme · year · current role</text>
+    <text x="40" y="170">Short introduction paragraph (2–3 lines)</text>
+    <text x="40" y="190">…</text>
+    <text x="60" y="272">Primary CTA</text><text x="205" y="272">Secondary CTA</text>
+    <text x="580" y="198">Portrait / animated mark</text>
+    <text x="70" y="362">Stat 1</text><text x="263" y="362">Stat 2</text><text x="456" y="362">Stat 3</text><text x="650" y="362">Stat 4</text>
+    <text x="40" y="430">Section card → page</text><text x="297" y="430">Section card → page</text><text x="555" y="430">Section card → page</text>
+    <text x="40" y="584">Footer: © name · GitHub · LinkedIn · privacy · language links</text>
+  </g>
+</svg>

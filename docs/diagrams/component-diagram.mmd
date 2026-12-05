@@ -1,0 +1,80 @@
+%% Component / class diagram — build-time and run-time structure
+classDiagram
+    direction LR
+    class ContentJSON {
+        <<data: src/content/{kk,ru,en}.json>>
+        meta: lang, label, dir
+        nav: page labels
+        pages: home, education, projects, activities, plans, contact
+        ui: buttons, form messages, footer
+    }
+    class SiteConfig {
+        <<data: src/content/site.json>>
+        pages: list of page ids
+        links: github, linkedin
+        email_parts: user, domain
+        projects: repo URLs (language-independent)
+    }
+    class Builder {
+        <<src/build.py>>
+        +load_content(lang) dict
+        +check_keys(langs) void
+        +render_page(lang, page) str
+        +render_root() str
+        +render_404() str
+        +write_sitemap() void
+        +main() void
+    }
+    class Templates {
+        <<src/templates.py>>
+        +layout(ctx, body) str
+        +header(ctx) str
+        +footer(ctx) str
+        +page_home(ctx) str
+        +page_education(ctx) str
+        +page_projects(ctx) str
+        +page_activities(ctx) str
+        +page_plans(ctx) str
+        +page_contact(ctx) str
+    }
+    class StaticSite {
+        <<output: site/>>
+        index.html
+        kk/*.html
+        ru/*.html
+        en/*.html
+        404.html
+        sitemap.xml
+        .htaccess
+    }
+    class MainJS {
+        <<site/assets/js/main.js>>
+        +initTheme()
+        +initMenu()
+        +initLangSwitch()
+        +initReveal()
+        +initAurora()
+        +initCounters()
+        +initContactForm()
+    }
+    class StyleCSS {
+        <<site/assets/css/style.css>>
+        design tokens (custom properties)
+        layout, components, motion
+    }
+    class Checker {
+        <<tests/check_site.py>>
+        +test_keys_match()
+        +test_lang_attr()
+        +test_links()
+        +test_privacy()
+        +test_sizes()
+    }
+    ContentJSON --> Builder : read
+    SiteConfig --> Builder : read
+    Builder --> Templates : uses
+    Builder --> StaticSite : writes
+    StaticSite --> MainJS : loads
+    StaticSite --> StyleCSS : loads
+    Checker --> StaticSite : verifies
+    Checker --> ContentJSON : verifies
