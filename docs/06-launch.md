@@ -11,7 +11,7 @@
 | Release | Git tag `v1.1` (portrait photo added; `v1.0` = first full release); final commit id in `submission/04_Demo.txt` |
 | Earlier tags | `v0.1` first AI-generated output · `v0.2` first deployed prototype (checkpoint #3) |
 | Launch date | 2026-12-06 |
-| Deployment method | `python3 src/build.py` → `python3 tests/check_site.py` → zip contents of `site/` → InfinityFree File Manager → `htdocs` → **Upload & Unzip** (26 files). Alternative: `scripts/deploy_ftp.sh` |
+| Deployment method | `python3 src/build.py` → `python3 tests/check_site.py` → zip contents of `site/` → InfinityFree File Manager → `htdocs` → **Upload & Unzip** (27 files incl. portrait). Alternative: `scripts/deploy_ftp.sh` |
 
 ## Deployment steps performed
 
@@ -25,6 +25,8 @@
    review fixes, re-uploaded, re-ran the suite (11/12, see `docs/04-testing.md` §3).
 5. Iteration 3: added the portrait photo, rebuilt, re-uploaded (Upload & Unzip), verified the Kazakh home page in Chrome
    and re-ran the deployed suite.
+6. Student review of the live site: Kazakh name corrected to «Алихан», SafeDeal and the parking-occupancy
+   project added; rebuilt, re-uploaded, verified `/kk/projects.html` in Chrome, re-ran the deployed suite.
 
 ## Post-deployment verification
 

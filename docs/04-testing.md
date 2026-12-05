@@ -47,7 +47,7 @@ Results of the final run (release `v1.1`). L = local build, D = deployed site ht
 
 ## 3. Deployed-site results
 
-Run: `node tests/browser.mjs https://alikhansagat.free.nf` on 2026-12-06 against commit `b057135` (evidence: `docs/evidence/browser-results-deployed.json`, screenshots `deployed-*.png`).
+Run: `node tests/browser.mjs https://alikhansagat.free.nf` on 2026-12-06 against commit `0a381d4` (release content incl. photo, SafeDeal and parking project) (evidence: `docs/evidence/browser-results-deployed.json`, screenshots `deployed-*.png`).
 
 | Test | Result | Detail |
 |---|---|---|

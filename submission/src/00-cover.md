@@ -8,7 +8,7 @@
 
 **Public URL:** https://alikhansagat.free.nf
 
-**Repository:** https://github.com/Alihansagat/personal-website (release tag `v1.0`)
+**Repository:** https://github.com/Alihansagat/personal-website (release tag `v1.1`)
 
 **Vibe-coding platform:** Claude Code (desktop app) · model Claude Opus 5.5
 

@@ -850,6 +850,204 @@ Improved the content and the deployment. **Problems found:** the generic project
 
 - `ToolSearch` — select:mcp__ccd_session_mgmt__export_transcript
 
+- `mcp__ccd_session_mgmt__export_transcript` — 
+
+- `Bash` — Unzip transcript export to scratchpad
+
+- `Bash` — Locate user messages in transcript
+
+- `Bash` — Inspect subagent transcript structure
+
+
+Собираю `03_AI_Evidence.pdf` из реального экспорта этой сессии (точные промпты и ответы).
+
+- `Bash` — Extract verbatim AI exchanges from session export
+
+- `Bash` — Find where review hand-back appears in transcript
+
+- `Bash` — Locate review handback row types
+
+- `Bash` — Split exchanges at sub-agent hand-backs
+
+- `Bash` — Review extracted evidence excerpts
+
+- `Bash` — Order exchanges and add evaluations
+
+
+Собираю PDF с доказательствами ИИ (8 обменов, дословно) и выравниваю нумерацию в документации.
+
+- `Bash` — Fix numbering, build AI evidence PDF
+
+- `Bash` — Rebuild report, commit, tag v1.0, push
+
+- `Bash` — Verify deployed matches v1.0 and write Demo.txt
+
+- `Bash` — Add source link file, push, copy deliverables to Downloads
+
+- `SendUserFile` — 
+
+
+> **Status recap:** Сайт работает по HTTPS: https://alikhansagat.free.nf. Репозиторий опубликован с тегом v1.0, все 4 файла для сдачи лежат в Downloads/TSIS01_Sagat_Alikhan. Осталось за тобой: ручной тест с другим человеком, проверить планы и казахский текст, поля обратной связи преподавателя, письмо. Фото на сайте пока нет.
+
+TSIS готов и отправлен в чат. Сайт работает по HTTPS: **https://alikhansagat.free.nf**. Копия всех файлов лежит в `Downloads/TSIS01_Sagat_Alikhan`.
+
+**Что сдавать:**
+- `01_Report.pdf` (29 стр.): требования, бэклог, этика, дизайн, UML-диаграммы, вайрфреймы, трассировка требований к тестам, результаты тестов, запуск, рефлексия и скриншоты.
+- `02_Source.txt`: ссылка на репозиторий https://github.com/Alihansagat/personal-website, тег `v1.0`.
+- `03_AI_Evidence.pdf` (26 стр.): 8 обменов с ИИ дословно, взятые из экспорта этой сессии, с моей оценкой к каждому.
+- `04_Demo.txt`: ссылка на сайт, финальный коммит `54dae75`, известные ограничения. Логина на сайте нет.
+
+**Сайт:** казахский, русский и английский на всех 6 страницах, тёмная и светлая тема, анимации, адаптив под телефон, страница 404.
+
+**Тесты:**
+- Статические проверки: 14 из 14 проходят.
+- Браузерные тесты локально: 11 из 11.
+- Браузерные тесты на живом сайте: 11 из 12. Не проходит тест «сайт без JavaScript»: хостинг сам показывает свою антибот-проверку тем, у кого выключен JavaScript, и ставит cookie. Я записал это в отчёт и исправил текст о приватности.
+
+**Ревью кода агентом:** 24 замечания. 18 я принял и исправил, 1 исправил частично, 2 исправил в изменённом виде, 3 отклонил с объяснением. Задание требовало минимум 3, 1 и 1.
+
+**Что осталось сделать тебе:**
+1. **Ручной тест с другим человеком.** Задание этого требует, а придумывать результаты я не буду. Таблица M-01…M-08 в `docs/04-testing.md`, §5. Заполни её, и я пересоберу отчёт.
+2. **Проверить формулировки, которые я написал сам:**
+   - планы: бакалавриат до 2028 года, ML/AI-инженер, магистратура;
+   - описания предметов;
+   - казахское название конкурса «Ұлы өнертабыстарға алғашқы қадамдар»;
+   - казахский текст в целом.
+3. **Обратная связь преподавателя** по чекпоинтам: в `docs/01-requirements.md` для неё оставлены пустые колонки.
+4. **Рефлексия** (`docs/07-reflection.md`, 587 слов): это черновик от твоего лица, перечитай и поправь под себя.
+5. **Письмо** на kibo.kz.contact.01@gmail.com с темой `Software Engineering - TSIS #01 - Sagat Alikhan`. На z.aldamuratov@kbtu.kz и в копию его не ставь.
+
+Пароли ни в какие файлы не попали. Хостинг-аккаунт: `if0_43622496`.
+
 ### My evaluation
 
 Debugging and refactoring. Test B-11 failed because of the deliberate 404; B-01 gave flaky contrast results during the fade-in; B-10 crashed on the live site because of the host's JS challenge. **Changes:** commit `b057135`; privacy text corrected; false "hand-built" footer removed. **Verified:** 14/14 static, 11/11 local browser, 11/12 deployed (B-10 = documented hosting limitation).
+
+## E-9 · Student review: photo, Kazakh name, missing projects
+
+**Tool:** Claude Code — Main session + Claude in Chrome + gh CLI · Claude Opus 5.5
+
+### Prompt (student, verbatim)
+
+> [Image attached: portrait photo of the student, no text]
+
+### Response (verbatim text + tool calls)
+
+- `Bash` — Inspect photo and make a test crop
+
+- `Read` — <scratch>
+
+- `Bash` — Save cropped metadata-free portrait
+
+- `Bash` — View monogram template and CSS
+
+- `Bash` — Add portrait to hero with localized alt text
+
+- `Bash` — Find the ctx keys used in templates
+
+- `Bash` — Fix photo path and rebuild
+
+- `Bash` — Run local browser tests with photo
+
+- `Read` — ~/Library/Application Support/Claude/scratch-workspaces/577e94fc-bf5d-4fe7-85de-ea05d3e5fd32/63e58edd-8a5d-4f0d-bb5a-4cdf82af3519/scratch-2026-12-05-6c2091/docs/evidence/screenshots/local-desktop-kk-index.png
+
+- `Read` — ~/Library/Application Support/Claude/scratch-workspaces/577e94fc-bf5d-4fe7-85de-ea05d3e5fd32/63e58edd-8a5d-4f0d-bb5a-4cdf82af3519/scratch-2026-12-05-6c2091/docs/evidence/screenshots/local-mobile-en-index.png
+
+
+Фото встало в «орбиту» на главной, все 11 браузерных тестов проходят. Заливаю на хостинг.
+
+- `Bash` — Zip updated site for upload
+
+- `Chrome.browser_batch` — navigate
+
+- `Chrome.browser_batch` — computer; find
+
+- `Chrome.browser_batch` — Opens Upload & Unzip dialog; computer; file_upload; Uploads and extracts site.zip with the photo into htdocs; computer; computer
+
+- `Chrome.browser_batch` — navigate; computer; computer
+
+
+Фото уже на живом сайте. Запускаю тесты против живого сайта в фоне и обновляю документацию.
+
+- `Bash` — Re-run deployed browser tests
+
+- `Bash` — Update docs for photo (privacy, backlog, launch)
+
+- `Bash` — Fix README privacy line, commit photo, push
+
+
+Жду завершения тестов на живом сайте, чтобы обновить скриншоты в отчёте.
+
+- `Bash` — Wait for deployed tests to finish
+
+
+**Student (message sent while the AI was working, verbatim):**
+
+> на казахском мое имя Алихан
+
+Понял — исправляю «Әлихан» на «Алихан» во всех казахских текстах.
+
+- `Bash` — Find all occurrences of Әлихан
+
+- `Bash` — Fix Kazakh name spelling, rebuild, log defect
+
+
+**Student (message sent while the AI was working, verbatim):**
+
+> как проект ты еще не добавил safe deal это есть у меня в гитхабе можешь там посмотреть
+
+Добавлю SafeDeal — сначала смотрю его README на GitHub.
+
+- `Bash` — Read SafeDeal repository details
+
+- `Bash` — Add SafeDeal project in three languages
+
+- `Bash` — Update docs and rerun local browser tests
+
+
+**Student (message sent while the AI was working, verbatim):**
+
+> и про проект с урока дип лернинг про проковок тоже в гитхабе есть отдельно его тоже можешь добавить как учебный проект
+
+Ищу в твоём GitHub отдельный репозиторий проекта про парковки с урока Deep Learning.
+
+- `Bash` — List all of the user's GitHub repositories
+
+- `Bash` — Search for parking project in repos
+
+- `Bash` — Inspect parking project files and results
+
+- `Bash` — Read parking project README and metadata
+
+- `Bash` — Add parking detection course project in 3 languages
+
+- `Bash` — Log change and run local browser tests
+
+- `Bash` — Screenshot the projects page
+
+- `Read` — <scratch>
+
+
+Страница «Проекты» с 7 карточками выглядит хорошо. Деплою и коммичу.
+
+- `Bash` — Commit content changes and rezip site
+
+- `Chrome.browser_batch` — navigate
+
+- `Chrome.browser_batch` — computer; find
+
+- `Chrome.browser_batch` — Opens Upload & Unzip dialog; computer; file_upload; Uploads and extracts updated site.zip into htdocs; computer; navigate; computer; find
+
+- `Bash` — Final deployed browser test run
+
+- `Bash` — Add E-9 exchange to docs and extractor
+
+- `Bash` — Make evidence post-processing reproducible
+
+- `Bash` — Wait for final deployed test results
+
+- `mcp__ccd_session_mgmt__export_transcript` —
+
+### My evaluation
+
+My own review of the live site found things the AI could not know: the correct Kazakh spelling of my name (it had used «Әлихан») and two missing projects. **Problems found by the AI:** my photo showed bystanders and an event badge with another person's name, so it cropped the photo to me only and removed the metadata. The parking project was not a separate repository; the AI found it as `Project_Parking` inside Deep-Learning and took the numbers from its `model_metadata.json` instead of guessing. **Verified:** the live `/kk/projects.html` shows both new projects and the title «Жобалар — Алихан Сағат»; tests re-run (`docs/04-testing.md`).
