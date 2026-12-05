@@ -45,7 +45,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const page = await browser.newPage();
 const consoleErrors = [];
 page.on("pageerror", (e) => consoleErrors.push(String(e)));
-page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+page.on("console", (m) => { if (m.type() === "error" && !page.url().includes("does-not-exist")) consoleErrors.push(`${page.url()}: ${m.text()}`); });
 
 // B-01 axe-core on all 18 pages (desktop) — serious/critical violations
 {
