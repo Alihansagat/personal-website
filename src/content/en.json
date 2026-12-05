@@ -184,7 +184,7 @@
     },
     "projects": {
       "title": "Projects — Alikhan Sagat",
-      "description": "Projects by Alikhan Sagat: Qadam AI, Tanda, AVALAND, Near, SafeDeal, a parking-occupancy detector and deep-learning coursework, plus skills in Python, SQL, JavaScript and machine-learning frameworks.",
+      "description": "Projects by Alikhan Sagat: Qadam AI, Tanda, AVALAND, Near, SafeDeal, a parking-occupancy detector and deep-learning coursework, plus skills in Python, SQL, JavaScript/TypeScript, Java, C++, Dart, Django, Angular, Flutter and machine-learning frameworks.",
       "h1": "Projects",
       "lead": "Things I have built. Every card links to a public GitHub repository.",
       "view_repo": "View on GitHub",
@@ -257,8 +257,10 @@
       "skills_lead": "Languages, frameworks and tools I use.",
       "skill_groups": {
         "languages": "Programming languages",
-        "ml": "Machine learning",
-        "web": "Back end, data and infrastructure"
+        "ml": "Machine learning & data",
+        "web": "Back end & databases",
+        "frontend": "Front end & mobile",
+        "tools": "Tools & DevOps"
       },
       "github_title": "More on GitHub",
       "github_text": "All my public repositories are on my GitHub profile.",

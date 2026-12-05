@@ -411,7 +411,7 @@ def page_projects(ctx: dict) -> str:
     projects = f'<section class="section section-first"><div class="container"><ul class="project-grid">{"".join(cards)}</ul></div></section>'
 
     groups = []
-    group_icons = {"languages": "code", "ml": "cpu", "web": "repo"}
+    group_icons = {"languages": "code", "ml": "cpu", "web": "repo", "frontend": "globe", "tools": "briefcase"}
     for gid, items in site["skills"].items():
         groups.append(
             f'<li class="reveal"><div class="card skill-group tilt"><span class="card-icon">{icon(group_icons.get(gid, "code"))}</span>'

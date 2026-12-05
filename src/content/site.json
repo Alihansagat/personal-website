@@ -125,20 +125,48 @@
     "languages": [
       "Python",
       "SQL",
-      "JavaScript"
+      "JavaScript",
+      "TypeScript",
+      "Java",
+      "C++",
+      "Dart",
+      "HTML",
+      "CSS / SCSS"
     ],
     "ml": [
       "PyTorch",
       "TensorFlow",
       "scikit-learn",
       "CatBoost",
-      "LightGBM"
+      "LightGBM",
+      "NumPy",
+      "pandas",
+      "Matplotlib",
+      "Ultralytics YOLO",
+      "Jupyter"
     ],
     "web": [
       "Django",
+      "Django REST Framework",
+      "JWT",
       "PostgreSQL",
+      "SQLite",
+      "Supabase",
+      "REST APIs"
+    ],
+    "frontend": [
+      "Angular",
+      "Flutter",
+      "CodeMirror",
+      "Pyodide"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
       "Docker",
-      "Supabase"
+      "Docker Compose",
+      "DataGrip",
+      "Postman"
     ]
   },
   "spoken_languages": [

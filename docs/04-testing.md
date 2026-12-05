@@ -118,6 +118,7 @@ public URL. Record the tester's first name (or initials), device and findings.
 | D-09 | Student review of the Kazakh version | Name written as «Әлихан» in Kazakh; the student's name in Kazakh is «Алихан» (AI had assumed the Kazakh spelling of the prompt) | Replaced in `kk.json` (15 places), rebuilt and redeployed | Fixed |
 | D-10 | Student review | Project SafeDeal (public team repository) was missing from the Projects page | Added in KK/RU/EN from the repository README, marked as a team project of 3 students | Fixed |
 | D-11 | Student review | Deep Learning course project (parking occupancy detection, folder `Project_Parking` in the Deep-Learning repository) was missing | Added from its README / `model_metadata.json` (YOLO11n, CNRPark+EXT, test mAP50 0.99) | Fixed |
+| D-12 | Student review | Skills list was too short (only the languages from the CV summary) | Rebuilt from GitHub evidence: language statistics of all 14 public repositories + profile README + CV. Added TypeScript, Java, C++, Dart, HTML/CSS, Angular, Flutter, DRF, JWT, SQLite, NumPy, pandas, Matplotlib, YOLO, Git, Docker Compose, DataGrip, Postman. Kotlin/Swift/Objective-C excluded: they are only Flutter-generated boilerplate in Near | Fixed |
 
 ## 7. Security and dependability review
 
