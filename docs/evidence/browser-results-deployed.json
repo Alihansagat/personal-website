@@ -1,0 +1,78 @@
+{
+  "base": "https://alikhansagat.free.nf",
+  "date": "2026-12-05T19:15:29.348Z",
+  "results": [
+    {
+      "id": "B-01",
+      "name": "axe-core: 0 serious/critical WCAG 2.1 AA violations on 18 pages (desktop)",
+      "result": "PASS",
+      "detail": "0 minor/moderate findings"
+    },
+    {
+      "id": "B-02",
+      "name": "No horizontal scrolling at 320, 375, 768 and 1440 px (all 18 pages)",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B-03",
+      "name": "Mobile menu: aria-expanded false→true, Esc closes and returns focus",
+      "result": "PASS",
+      "detail": "false→true→false, focus on button: true"
+    },
+    {
+      "id": "B-04",
+      "name": "Switching KK→RU on Projects opens /ru/projects.html; root then redirects to saved RU",
+      "result": "PASS",
+      "detail": "/ru/projects.html lang=ru; root → /ru/index.html"
+    },
+    {
+      "id": "B-05",
+      "name": "Root redirects a Kazakh-language browser to /kk/",
+      "result": "PASS",
+      "detail": "/kk/index.html"
+    },
+    {
+      "id": "B-06",
+      "name": "Contact form shows localized errors in KK/RU/EN, marks aria-invalid and focuses first invalid field",
+      "result": "PASS",
+      "detail": "kk: 3 invalid, \"Атыңызды енгізіңіз.\"; ru: 3 invalid, \"Введите ваше имя.\"; en: 3 invalid, \"Please enter your name.\""
+    },
+    {
+      "id": "B-07",
+      "name": "prefers-reduced-motion: no infinite animations, no hidden reveal content",
+      "result": "PASS",
+      "detail": "{\"running\":0,\"hidden\":0}"
+    },
+    {
+      "id": "B-08",
+      "name": "First Tab focuses visible 'skip to content' link with focus style",
+      "result": "PASS",
+      "detail": "Перейти к содержимому (outline true)"
+    },
+    {
+      "id": "B-09",
+      "name": "Unknown URL returns HTTP 404 with trilingual page",
+      "result": "PASS",
+      "detail": "status 404"
+    },
+    {
+      "id": "B-10",
+      "name": "Without JavaScript all content is visible and root shows 3 language links",
+      "result": "FAIL",
+      "detail": "{\"len\":0,\"hidden\":-1,\"links\":0,\"note\":\"no <main>:  This site requires Javascript to work, please enable Javascript in your browser \",\"rootLinks\":0}"
+    },
+    {
+      "id": "B-12",
+      "name": "Deployed: HTTPS, HTTP redirects to HTTPS, security headers present; cookies recorded",
+      "result": "PASS",
+      "detail": "missing headers: []; http → https; cookies: [__test (alikhansagat.free.nf)]; server: openresty"
+    },
+    {
+      "id": "B-11",
+      "name": "No JavaScript errors in console across the run",
+      "result": "PASS",
+      "detail": ""
+    }
+  ]
+}

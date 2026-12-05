@@ -139,8 +139,8 @@ and contact me without me exposing unnecessary personal data.
 | Iteration | Dates | Goal | Outcome / what changed |
 |---|---|---|---|
 | 1 | 2026-12-05 | Requirements, design, first AI-generated version | Requirements and design baselined; v0.1 generated from the initial prompt (see `prompts/`). Content corrected against my CV: school name fixed to "Daryn", hobbies restricted to confirmed ones, GPAs removed from content (privacy rule). |
-| 2 | 2026-12-05/06 | Quality: full KK/RU, accessibility, animations, tests, review | See `docs/04-testing.md` and `docs/05-ai-workflow.md` for defects and corrections. |
-| 3 | 2026-12-06 | Launch | See `docs/06-launch.md`. |
+| 2 | 2026-12-05/06 | Quality: full KK/RU, accessibility, animations, tests, review | Project texts rewritten from READMEs; agentic review (24 findings: 19 accepted, 2 corrected, 3 rejected); tests strengthened to 14 static + 12 browser checks; false "hand-built" claim removed. Details: `docs/04-testing.md`, `docs/05-ai-workflow.md`. |
+| 3 | 2026-12-06 | Launch | Deployed to https://alikhansagat.free.nf (tag `v0.2` prototype, `v1.0` release); deployed tests revealed the host's JS challenge/cookie → privacy text corrected. See `docs/06-launch.md`. |
 
 ### Teacher supervision checkpoints
 

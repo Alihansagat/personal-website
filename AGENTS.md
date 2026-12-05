@@ -39,7 +39,7 @@ node tests/browser.mjs          # browser tests + screenshots (needs Chrome)
 - Never edit generated HTML in `site/{kk,ru,en}/`, `site/index.html`, `site/404.html` by hand — edit JSON/templates and rebuild.
 - Every new text key must be added to **all three** language files; the build fails otherwise.
 - Escape every interpolated value with `html.escape` in templates. In JS never assign user input to `innerHTML`.
-- No inline `<script>`/`style=""` except the tiny theme/redirect bootstraps whose hashes are allowed in the CSP in `.htaccess` (update the hash if you change them; `tests/check_site.py` verifies it).
+- No inline `<script>` and no `style=""` attributes: the CSP in `site/.htaccess` is `script-src 'self'; style-src 'self'` (test A-12 enforces it). Set styles from JS via `element.style.setProperty`.
 - Content must be truthful and come from the owner. Never invent achievements, numbers or dates. Never publish grades, phone, address or IDs.
 - Motion must be disabled under `prefers-reduced-motion: reduce`.
 - Commit messages: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).

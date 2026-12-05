@@ -4,13 +4,13 @@
 
 Source of all text: my own CV and the facts I provided; translations produced with AI assistance
 and proofread by me. Every page exists in `kk`, `ru` and `en`; the build fails if a key is
-missing in any language (`tests/check_site.py`, test T-03).
+missing in any language (`src/build.py` + `tests/check_site.py`, test A-01).
 
 | Page | Content items | Source | Owner | KK | RU | EN |
 |---|---|---|---|---|---|---|
 | Home | Name, programme, year, internship, short intro, key stats, CTA | Author's CV | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Education | KBTU, Information Systems (English-taught), 3rd year (enrolled 2024), state scholarship, Daryn specialized school (gold medal), 10 subjects with descriptions | Author / KBTU curriculum | Alikhan Sagat | ✓ | ✓ | ✓ |
-| Projects | Qadam AI, Tanda, AVALAND, Near, Deep Learning coursework (MLP/CNN on Fashion-MNIST, CIFAR-10), Heart Disease Prediction; skills list | Author's public GitHub repositories | Alikhan Sagat | ✓ | ✓ | ✓ |
+| Projects | Qadam AI, Tanda, AVALAND, Near, Deep Learning coursework (MLP/CNN on Fashion-MNIST, CIFAR-10); skills list. Descriptions taken from each repository README | Author's public GitHub repositories | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Activities | Big City Lights club (vice-president), KBTU CUP organization, volunteering, Mars Rover project 2018, Work and Travel USA 2026, hobbies | Author | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Plans | Internship at Kimanage, career direction (ML / AI engineering), study plans, languages | Author | Alikhan Sagat | ✓ | ✓ | ✓ |
 | Contact | GitHub, LinkedIn, e-mail, contact form, privacy statement | Author | Alikhan Sagat | ✓ | ✓ | ✓ |
@@ -27,7 +27,7 @@ missing in any language (`tests/check_site.py`, test T-03).
 | Fonts | System font stack (no font files shipped) | Operating system | n/a |
 | Third-party libraries | **None** at runtime | — | — |
 | Build tooling | Python 3 standard library only | Python Software Foundation | PSF licence |
-| Test tooling (dev only, not deployed) | axe-core, Puppeteer (via npx), Chrome headless | Deque / Google | MPL-2.0 / Apache-2.0 |
+| Test tooling (dev only, not deployed) | axe-core, puppeteer-core, marked, mermaid (installed in `tests/` via npm), Chrome headless | Deque / Google | MPL-2.0 / Apache-2.0 |
 
 No certificates, diplomas or other documents are published. No photographs of other people are published,
 so no third-party consent is needed. Kimanage, KBTU, Big City Lights and KBTU CUP are mentioned only as
@@ -58,7 +58,7 @@ plain text facts, without logos.
 
 | Risk | Description | Mitigation | Residual |
 |---|---|---|---|
-| Oversharing | Personal websites tend to accumulate details (grades, phone, exact location) that enable profiling or social engineering. | Classification table above; checklist test T-12 greps the build for digits patterns like phone numbers and for the word "GPA". | Low |
+| Oversharing | Personal websites tend to accumulate details (grades, phone, exact location) that enable profiling or social engineering. | Classification table above; automated test A-09 greps the build for phone-number patterns, the plain e-mail address and the word "GPA". | Low |
 | Copyright | Reusing images, icons or templates without a licence. | All visuals made in code for this project; no third-party runtime assets; licences listed above; `LICENSE` file. | Low |
 | False claims | AI assistants may "improve" a CV by inventing awards or exaggerating roles. | Every claim comes from the author's own facts; the generated first version was diffed against the CV and uncertain claims were removed (e.g. an inferred hobby was replaced by hobbies the author confirmed). | Low |
 | Bias in generated text | Generated text can be generic, overly self-promotional, or carry cultural bias in translation (e.g. Russian-centric phrasing in Kazakh). | Plain, factual tone; Kazakh text written natively, not word-for-word from Russian; author proofreads. | Medium (translation quality depends on proofreading) |
@@ -73,7 +73,10 @@ message. No phone number, messenger account or address is published.
 
 ## 5. Privacy statement (published on the Contact page, in three languages)
 
-> This site does not use cookies, analytics or third-party scripts. The only thing stored in your
-> browser is your language and theme choice (`localStorage`). The contact form does not send data
-> anywhere — it opens your own e-mail application. Hosting provider InfinityFree may keep standard
-> server logs.
+> This site itself sets no cookies and uses no analytics or third-party scripts. Your browser stores
+> only your language and theme choice (`localStorage`). The contact form does not send data
+> anywhere — it opens your own e-mail application. The free hosting provider InfinityFree runs a
+> security check that requires JavaScript and sets one technical cookie (`__test`), and it may keep
+> standard server logs.
+
+(Updated in iteration 2 after the agentic review finding R-2 was verified on the deployed site.)
