@@ -1,0 +1,29 @@
+Software Engineering - TSIS #01 - Sagat Alikhan
+================================================
+
+Public HTTPS URL:     https://alikhansagat.free.nf
+                      (opens /kk/, /ru/ or /en/ by saved choice or browser language;
+                       direct links: https://alikhansagat.free.nf/kk/  /ru/  /en/)
+
+Repository:           https://github.com/Alihansagat/personal-website  (public)
+Release tag:          v1.0
+Final commit:         54dae75bab8c6ed8d4e3f069214788e0809b6275
+Launch date:          2026-12-06
+
+Vibe-coding platform: Claude Code (Anthropic desktop app), model Claude Opus 5.5
+
+Test credentials:     none - the site has no login (no private content is published)
+
+Known limitations:
+- The free InfinityFree host shows a JavaScript security check and sets one technical
+  cookie (__test) before the site loads, so visitors with JavaScript disabled (and tools
+  like curl) cannot open the site. The site itself works without JavaScript (tested locally).
+- The HTTPS certificate is the host's system-wide certificate for free subdomains; HSTS is
+  kept short (1 day) for that reason.
+- The contact form opens the visitor's own e-mail app (mailto:); there is no server-side
+  sending (blocked on the free plan). A "copy address" button is the fallback.
+- New free subdomains can take up to 72 h to resolve everywhere because of DNS caching.
+- No portrait photo yet.
+
+Evidence:             01_Report.pdf, 03_AI_Evidence.pdf; tests: python3 tests/check_site.py,
+                      node tests/browser.mjs https://alikhansagat.free.nf
