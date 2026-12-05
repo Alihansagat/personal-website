@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "lang": "en",
+    "label": "ENG",
+    "name": "English",
+    "dir": "ltr",
+    "og_locale": "en_US"
+  },
+  "person": {
+    "display_name": "Alikhan Sagat",
+    "full_name": "Sagat Alikhan Askhatuly"
+  },
+  "common": {
+    "skip": "Skip to content",
+    "nav_label": "Main navigation",
+    "footer_nav_label": "Footer navigation",
+    "lang_label": "Choose language",
+    "theme_label": "Switch between dark and light theme",
+    "menu_open": "Open menu",
+    "menu_close": "Close menu",
+    "home_aria": "home page",
+    "new_tab": "(opens in a new tab)",
+    "footer_tagline": "Information Systems student at KBTU, working with data and AI.",
+    "footer_made": "Hand-built with Python, HTML, CSS and JavaScript. No cookies, no trackers.",
+    "footer_links_title": "Elsewhere",
+    "footer_pages_title": "Pages",
+    "privacy": "Privacy",
+    "back_to_top": "Back to top"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "activities": "Activities",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Alikhan Sagat — Information Systems student at KBTU",
+      "description": "Personal website of Alikhan Sagat, a 3rd-year Information Systems student at KBTU and Business Analyst & AI Engineer intern at Kimanage.",
+      "eyebrow": "Hi, I'm",
+      "subtitle": "Information Systems · KBTU · 3rd year",
+      "role": "Business Analyst & AI Engineer intern at Kimanage",
+      "intro": "I study Information Systems in the English-taught programme at Kazakh-British Technical University on a state scholarship. I am interested in machine learning, deep learning, forecasting and computer vision — and in using data analytics and AI to solve practical problems, including in construction.",
+      "cta_primary": "See my projects",
+      "cta_secondary": "Contact me",
+      "stats_title": "At a glance",
+      "stats": {
+        "year": "year of study at KBTU",
+        "subjects": "subjects completed",
+        "projects": "public projects",
+        "languages": "languages I speak"
+      },
+      "now_title": "Right now",
+      "now": [
+        "Intern at Kimanage, a French construction company, since November 2026",
+        "3rd-year student of Information Systems at KBTU",
+        "Taking Deep Learning and Software Engineering"
+      ],
+      "interests_title": "Interests",
+      "interests": ["Machine learning", "Deep learning", "Forecasting", "Computer vision"],
+      "skills_title": "Tools I work with",
+      "explore_title": "Explore",
+      "explore_lead": "Every section is one click away.",
+      "explore_cta": "Open",
+      "explore": {
+        "education": "KBTU, Information Systems, my school and the subjects I have completed.",
+        "projects": "Forecasting, CV matching, a learning game and deep-learning coursework.",
+        "activities": "Student club, events, volunteering, achievements and hobbies.",
+        "plans": "Where I am heading in study, career and languages.",
+        "contact": "GitHub, LinkedIn, e-mail and a short message form."
+      }
+    },
+    "education": {
+      "title": "Education — Alikhan Sagat",
+      "description": "Information Systems at KBTU (English-taught, state scholarship), specialized school Daryn with a gold medal, and the subjects Alikhan Sagat has completed.",
+      "h1": "Education",
+      "lead": "My path from a specialized school to Information Systems at KBTU.",
+      "kbtu_title": "Kazakh-British Technical University (KBTU)",
+      "kbtu_facts": [
+        {"label": "Programme", "value": "Information Systems"},
+        {"label": "Language of instruction", "value": "English"},
+        {"label": "Year", "value": "3rd year, enrolled in 2024"},
+        {"label": "Funding", "value": "State scholarship (government grant)"}
+      ],
+      "school_title": "Previous school",
+      "school_name": "Specialized school “Daryn”",
+      "school_facts": [
+        {"label": "Result", "value": "Graduated with the “Altyn Belgi” gold medal"}
+      ],
+      "timeline_title": "Path so far",
+      "timeline": [
+        {"when": "School", "title": "Specialized school “Daryn”", "text": "Graduated with the “Altyn Belgi” gold medal."},
+        {"when": "2024", "title": "KBTU", "text": "Started the English-taught Information Systems programme on a state scholarship."},
+        {"when": "Summer 2026", "title": "Work and Travel, USA", "text": "Spent the summer in the United States on the Work and Travel programme."},
+        {"when": "Nov 2026 — now", "title": "Kimanage", "text": "Intern as Business Analyst & AI Engineer at a French construction company."}
+      ],
+      "subjects_title": "Subjects",
+      "subjects_lead": "Courses I have completed and the ones I am taking now.",
+      "status_done": "Completed",
+      "status_progress": "In progress",
+      "subjects": {
+        "ict": {"name": "Information and Communication Technologies", "desc": "How computer systems, networks, the internet and digital tools work together to store, process and share information."},
+        "discrete": {"name": "Discrete Structures", "desc": "The mathematical foundations of computing: logic, sets, relations, functions, combinatorics and graphs."},
+        "algorithms": {"name": "Algorithms and Data Structures", "desc": "Designing and analysing algorithms and using core data structures such as arrays, lists, trees, hash tables and graphs."},
+        "databases": {"name": "Databases", "desc": "Modelling data, designing relational databases and querying them with SQL."},
+        "statistics": {"name": "Statistics", "desc": "Describing data, probability, estimation and hypothesis testing as tools for drawing conclusions from data."},
+        "ml": {"name": "Introduction to Machine Learning", "desc": "Core supervised and unsupervised learning methods and how to train, evaluate and compare models."},
+        "oop": {"name": "Object-Oriented Programming and Design", "desc": "Classes, encapsulation, inheritance, polymorphism and design principles for building maintainable software."},
+        "web": {"name": "Web Development", "desc": "Building web applications, from front-end pages in HTML, CSS and JavaScript to server-side logic and databases."},
+        "dl": {"name": "Deep Learning", "desc": "Neural networks such as multilayer perceptrons and convolutional networks, and how they are trained."},
+        "se": {"name": "Software Engineering", "desc": "Requirements, design, testing and teamwork practices across the software development life cycle."}
+      }
+    },
+    "projects": {
+      "title": "Projects — Alikhan Sagat",
+      "description": "Projects by Alikhan Sagat: Qadam AI, Tanda, AVALAND, Near and deep-learning coursework, plus skills in Python, SQL, JavaScript and machine-learning frameworks.",
+      "h1": "Projects",
+      "lead": "Things I have built. Every card links to a public GitHub repository.",
+      "view_repo": "View on GitHub",
+      "items": {
+        "qadam": {"name": "Qadam AI", "summary": "An assistant for demand forecasting and inventory planning for small and medium businesses.", "tags": ["Forecasting", "Inventory", "SMB"]},
+        "tanda": {"name": "Tanda", "summary": "A tool for matching CVs with job vacancies.", "tags": ["Matching", "Careers", "CV"]},
+        "avaland": {"name": "AVALAND", "summary": "An interactive platform for learning programming, built as a map game: 15 languages, 120 lessons and 88 tasks in Python, JavaScript and SQL.", "tags": ["EdTech", "Game", "Python · JS · SQL"]},
+        "near": {"name": "Near", "summary": "A mobile application.", "tags": ["Mobile"]},
+        "dl": {"name": "Deep Learning coursework", "summary": "MLP and CNN models trained on the Fashion-MNIST and CIFAR-10 datasets.", "tags": ["Deep learning", "MLP", "CNN"]}
+      },
+      "skills_title": "Skills",
+      "skills_lead": "Languages, frameworks and tools I use.",
+      "skill_groups": {
+        "languages": "Programming languages",
+        "ml": "Machine learning",
+        "web": "Back end, data and infrastructure"
+      },
+      "github_title": "More on GitHub",
+      "github_text": "All my public repositories are on my GitHub profile.",
+      "github_button": "Open GitHub profile"
+    },
+    "activities": {
+      "title": "Activities — Alikhan Sagat",
+      "description": "Student club Big City Lights, KBTU CUP, volunteering, Work and Travel USA, achievements and hobbies of Alikhan Sagat.",
+      "h1": "Activities",
+      "lead": "What I do beyond lectures: the student community, achievements and hobbies.",
+      "extra_title": "Beyond the classroom",
+      "extra": {
+        "club": {"title": "Big City Lights", "meta": "Vice-President · student club at KBTU", "text": "I am Vice-President of Big City Lights, a student club at KBTU."},
+        "kbtucup": {"title": "KBTU CUP and events", "meta": "Organizing team", "text": "I help organize university events, including KBTU CUP."},
+        "volunteer": {"title": "Volunteering", "meta": "University events", "text": "I volunteer at KBTU university events."},
+        "wat": {"title": "Work and Travel USA", "meta": "Summer 2026", "text": "I took part in the Work and Travel programme in the United States."}
+      },
+      "achievements_title": "Achievements",
+      "achievements": [
+        {"when": "2018", "title": "Mars Rover project", "text": "Presented a Mars Rover project at the competition “First Steps Toward Great Inventions”."},
+        {"when": "School", "title": "“Altyn Belgi” gold medal", "text": "Graduated from the specialized school “Daryn” with a gold medal."},
+        {"when": "KBTU", "title": "State scholarship", "text": "Studying at KBTU on a government grant."}
+      ],
+      "hobbies_title": "Hobbies",
+      "hobbies": {
+        "build": {"title": "Building AI and tech projects", "text": "I like building my own projects and figuring out how AI systems work."},
+        "travel": {"title": "Travelling", "text": "I enjoy travelling and discovering new places."},
+        "languages": {"title": "Learning languages", "text": "I speak Kazakh, Russian and English and I am learning Chinese."}
+      }
+    },
+    "plans": {
+      "title": "Plans — Alikhan Sagat",
+      "description": "Study and career plans of Alikhan Sagat: a BSc in Information Systems, ML/AI engineering, AI in construction, languages and a possible master's degree.",
+      "h1": "Plans",
+      "lead": "Where I am heading next in study, career and languages.",
+      "roadmap_title": "Roadmap",
+      "roadmap": [
+        {"when": "Now", "title": "AI in real industries", "text": "Through my internship at Kimanage, bring data analytics and AI into practical work in construction."},
+        {"when": "2028", "title": "BSc in Information Systems", "text": "Finish my bachelor's degree in Information Systems at KBTU."},
+        {"when": "Career", "title": "ML / AI engineer", "text": "Grow as a machine learning and AI engineer focused on forecasting and computer vision."},
+        {"when": "Languages", "title": "Advanced English, more Chinese", "text": "Reach an advanced level of English and keep learning Chinese."},
+        {"when": "Next", "title": "Master's degree", "text": "Consider a master's degree in AI or data science."}
+      ],
+      "languages_title": "Languages",
+      "languages_lead": "Languages I speak and the one I am learning.",
+      "languages": {
+        "kk": {"name": "Kazakh", "level": "Native"},
+        "ru": {"name": "Russian", "level": "Fluent"},
+        "en": {"name": "English", "level": "Upper-intermediate"},
+        "zh": {"name": "Chinese", "level": "Beginner, learning"}
+      },
+      "closing_title": "Let's talk",
+      "closing_text": "If you work on forecasting, computer vision or AI for real industries, I would be glad to hear from you.",
+      "closing_cta": "Get in touch"
+    },
+    "contact": {
+      "title": "Contact — Alikhan Sagat",
+      "description": "Contact Alikhan Sagat via GitHub, LinkedIn or e-mail. The contact form opens your own mail app; no data is stored.",
+      "h1": "Contact",
+      "lead": "The best way to reach me is e-mail or LinkedIn. You can also use the form below.",
+      "links_title": "Find me online",
+      "github_text": "Code and projects",
+      "linkedin_text": "Professional profile",
+      "email_label": "E-mail",
+      "email_text": "Write to me directly",
+      "email_nojs": "Turn on JavaScript to see the address, or write to me on LinkedIn.",
+      "copy": "Copy address",
+      "copied": "Address copied",
+      "copy_failed": "Could not copy — please select the address manually.",
+      "form_title": "Send a message",
+      "form_lead": "The form opens your mail app with the message ready to send. Nothing is sent to or stored on this site.",
+      "required_note": "All fields are required.",
+      "name_label": "Your name",
+      "email_field_label": "Your e-mail",
+      "message_label": "Message",
+      "submit": "Open in mail app",
+      "form_nojs": "The form needs JavaScript. You can still reach me on LinkedIn or GitHub.",
+      "errors": {
+        "name_required": "Please enter your name.",
+        "name_short": "Your name must be at least 2 characters long.",
+        "email_required": "Please enter your e-mail address.",
+        "email_invalid": "Please enter a valid e-mail address, for example name@example.com.",
+        "message_required": "Please write a message.",
+        "message_short": "Your message must be at least 10 characters long.",
+        "summary": "Please correct the highlighted fields."
+      },
+      "success": "Your mail app should now open with the message. If nothing happened, copy the address above and write to me directly.",
+      "mail_subject": "Message from {name} via your website",
+      "mail_from": "From",
+      "privacy_title": "Privacy",
+      "privacy": [
+        "This site does not use cookies, analytics or third-party scripts.",
+        "The only thing stored in your browser is your language and theme choice (localStorage).",
+        "The contact form does not send data anywhere — it opens your own e-mail application.",
+        "The hosting provider InfinityFree may keep standard server logs."
+      ]
+    }
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "home": "Go to the home page"
+  },
+  "root": {
+    "choose": "Choose your language",
+    "tagline": "Information Systems student at KBTU"
+  }
+}
