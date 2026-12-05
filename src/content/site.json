@@ -2,50 +2,154 @@
   "base_url": "https://alikhansagat.free.nf",
   "base_url_note": "Replace base_url with the real InfinityFree HTTPS address before deployment (used for canonical, hreflang, sitemap.xml, robots.txt).",
   "default_lang": "en",
-  "languages": ["kk", "ru", "en"],
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
   "pages": [
-    {"id": "home", "file": "index.html", "icon": "home"},
-    {"id": "education", "file": "education.html", "icon": "education"},
-    {"id": "projects", "file": "projects.html", "icon": "code"},
-    {"id": "activities", "file": "activities.html", "icon": "spark"},
-    {"id": "plans", "file": "plans.html", "icon": "compass"},
-    {"id": "contact", "file": "contact.html", "icon": "mail"}
+    {
+      "id": "home",
+      "file": "index.html",
+      "icon": "home"
+    },
+    {
+      "id": "education",
+      "file": "education.html",
+      "icon": "education"
+    },
+    {
+      "id": "projects",
+      "file": "projects.html",
+      "icon": "code"
+    },
+    {
+      "id": "activities",
+      "file": "activities.html",
+      "icon": "spark"
+    },
+    {
+      "id": "plans",
+      "file": "plans.html",
+      "icon": "compass"
+    },
+    {
+      "id": "contact",
+      "file": "contact.html",
+      "icon": "mail"
+    }
   ],
   "links": {
     "github": "https://github.com/Alihansagat",
     "linkedin": "https://www.linkedin.com/in/alikhan-sagat-56522a3a1"
   },
-  "email_parts": {"user": "alihansagat005", "domain": "gmail.com"},
+  "email_parts": {
+    "user": "alihansagat005",
+    "domain": "gmail.com"
+  },
   "year_of_study": 3,
   "copyright_year": 2026,
   "subjects": [
-    {"id": "ict", "status": "done"},
-    {"id": "discrete", "status": "done"},
-    {"id": "algorithms", "status": "done"},
-    {"id": "databases", "status": "done"},
-    {"id": "statistics", "status": "done"},
-    {"id": "ml", "status": "done"},
-    {"id": "oop", "status": "done"},
-    {"id": "web", "status": "done"},
-    {"id": "dl", "status": "progress"},
-    {"id": "se", "status": "progress"}
+    {
+      "id": "ict",
+      "status": "done"
+    },
+    {
+      "id": "discrete",
+      "status": "done"
+    },
+    {
+      "id": "algorithms",
+      "status": "done"
+    },
+    {
+      "id": "databases",
+      "status": "done"
+    },
+    {
+      "id": "statistics",
+      "status": "done"
+    },
+    {
+      "id": "ml",
+      "status": "done"
+    },
+    {
+      "id": "oop",
+      "status": "done"
+    },
+    {
+      "id": "web",
+      "status": "done"
+    },
+    {
+      "id": "dl",
+      "status": "progress"
+    },
+    {
+      "id": "se",
+      "status": "progress"
+    }
   ],
   "projects": [
-    {"id": "qadam", "repo": "https://github.com/Alihansagat/Qadam-AI"},
-    {"id": "tanda", "repo": "https://github.com/Alihansagat/Tanda"},
-    {"id": "avaland", "repo": "https://github.com/Alihansagat/avaland"},
-    {"id": "near", "repo": "https://github.com/Alihansagat/Near"},
-    {"id": "dl", "repo": "https://github.com/Alihansagat/Deep-Learning"}
+    {
+      "id": "qadam",
+      "repo": "https://github.com/Alihansagat/Qadam-AI"
+    },
+    {
+      "id": "tanda",
+      "repo": "https://github.com/Alihansagat/Tanda"
+    },
+    {
+      "id": "avaland",
+      "repo": "https://github.com/Alihansagat/avaland"
+    },
+    {
+      "id": "near",
+      "repo": "https://github.com/Alihansagat/Near"
+    },
+    {
+      "id": "dl",
+      "repo": "https://github.com/Alihansagat/Deep-Learning"
+    }
   ],
   "skills": {
-    "languages": ["Python", "SQL", "JavaScript"],
-    "ml": ["PyTorch", "TensorFlow", "scikit-learn", "CatBoost", "LightGBM"],
-    "web": ["Django", "PostgreSQL", "Docker", "Supabase"]
+    "languages": [
+      "Python",
+      "SQL",
+      "JavaScript"
+    ],
+    "ml": [
+      "PyTorch",
+      "TensorFlow",
+      "scikit-learn",
+      "CatBoost",
+      "LightGBM"
+    ],
+    "web": [
+      "Django",
+      "PostgreSQL",
+      "Docker",
+      "Supabase"
+    ]
   },
   "spoken_languages": [
-    {"id": "kk", "dots": 5},
-    {"id": "ru", "dots": 4},
-    {"id": "en", "dots": 3},
-    {"id": "zh", "dots": 1}
-  ]
+    {
+      "id": "kk",
+      "dots": 5
+    },
+    {
+      "id": "ru",
+      "dots": 4
+    },
+    {
+      "id": "en",
+      "dots": 3
+    },
+    {
+      "id": "zh",
+      "dots": 1
+    }
+  ],
+  "photo": "assets/img/alikhan.webp"
 }

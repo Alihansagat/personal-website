@@ -23,14 +23,14 @@ missing in any language (`src/build.py` + `tests/check_site.py`, test A-01).
 | Logo mark "AS" + favicon | SVG, drawn in code | Created for this project | Alikhan Sagat, MIT |
 | Section icons | Inline SVG paths written for this project (simple strokes) | Created for this project | Alikhan Sagat, MIT |
 | Background "aurora" effect | CSS gradients + JS canvas | Created for this project | Alikhan Sagat, MIT |
-| Portrait photo (optional, iteration 3) | JPEG/WebP | Taken of the author, used with the author's consent | Alikhan Sagat |
+| Portrait photo `site/assets/img/alikhan.webp` (iteration 3) | WebP 400×400, 13 KB | Photo of the author supplied by the author (photographer: not credited in the source file); cropped to the author's head and shoulders so that **no other people and no event badge** (the original showed bystanders and a staff badge with another name) are visible; re-encoded, so no EXIF/GPS metadata | Alikhan Sagat |
 | Fonts | System font stack (no font files shipped) | Operating system | n/a |
 | Third-party libraries | **None** at runtime | — | — |
 | Build tooling | Python 3 standard library only | Python Software Foundation | PSF licence |
 | Test tooling (dev only, not deployed) | axe-core, puppeteer-core, marked, mermaid (installed in `tests/` via npm), Chrome headless | Deque / Google | MPL-2.0 / Apache-2.0 |
 
-No certificates, diplomas or other documents are published. No photographs of other people are published,
-so no third-party consent is needed. Kimanage, KBTU, Big City Lights and KBTU CUP are mentioned only as
+No certificates, diplomas or other documents are published. No photographs of other people are published
+(bystanders were cropped out of the portrait), so no third-party consent is needed. Kimanage, KBTU, Big City Lights and KBTU CUP are mentioned only as
 plain text facts, without logos.
 
 ## 2. Classification of personal details
@@ -51,7 +51,7 @@ plain text facts, without logos.
 | Phone number | Omitted | Not needed; forbidden by the brief |
 | Home address, city of residence, date of birth | Omitted | Not needed; forbidden |
 | Student ID, IIN, passport, documents | Omitted | Private identifiers |
-| Portrait photo | Public (optional) | Only if the author chooses; no metadata (EXIF stripped) |
+| Portrait photo | Public | Chosen by the author; cropped (no bystanders, no badge); EXIF stripped by re-encoding |
 | Photos with other people | Omitted | Would require their permission |
 
 ## 3. Privacy and ethical risk assessment

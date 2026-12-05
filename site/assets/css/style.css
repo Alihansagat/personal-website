@@ -1163,3 +1163,13 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .marquee-toggle:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }
+
+/* Portrait inside the orbit (iteration 3) */
+.hero-visual { position: relative; }
+.hero-photo {
+  position: absolute; left: 50%; top: 50%; width: 50%; height: auto; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; object-fit: cover;
+  border: 3px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, var(--accent), var(--accent-3), var(--accent-2)) border-box;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .55);
+}

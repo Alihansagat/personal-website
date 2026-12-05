@@ -23,7 +23,6 @@ Known limitations:
 - The contact form opens the visitor's own e-mail app (mailto:); there is no server-side
   sending (blocked on the free plan). A "copy address" button is the fallback.
 - New free subdomains can take up to 72 h to resolve everywhere because of DNS caching.
-- No portrait photo yet.
 
 Evidence:             01_Report.pdf, 03_AI_Evidence.pdf; tests: python3 tests/check_site.py,
                       node tests/browser.mjs https://alikhansagat.free.nf

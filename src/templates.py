@@ -279,10 +279,11 @@ def footer(ctx: dict) -> str:
 # --------------------------------------------------------------------------
 # Pages
 # --------------------------------------------------------------------------
-def monogram() -> str:
-    """Animated decorative monogram for the home hero (pure SVG + CSS)."""
-    return """<div class="hero-visual reveal" aria-hidden="true"><div class="orb-glow"></div>
-<svg class="monogram" viewBox="0 0 400 400" width="400" height="400" focusable="false">
+def monogram(photo: str = "", alt: str = "") -> str:
+    """Home hero visual: animated orbit rings (decorative SVG) around the portrait photo."""
+    img = (f'<img class="hero-photo" src="{e(photo)}" alt="{e(alt)}" width="400" height="400" decoding="async">' if photo else "")
+    return """<div class="hero-visual reveal"><div class="orb-glow" aria-hidden="true"></div>
+<svg class="monogram" viewBox="0 0 400 400" width="400" height="400" focusable="false" aria-hidden="true">
 <defs>
 <linearGradient id="mono-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stop-a"/><stop offset=".5" class="stop-b"/><stop offset="1" class="stop-c"/></linearGradient>
 <radialGradient id="core-grad" cx=".35" cy=".3" r=".9"><stop offset="0" class="stop-core-a"/><stop offset="1" class="stop-core-b"/></radialGradient>
@@ -293,9 +294,7 @@ def monogram() -> str:
 <g class="orbiter orbiter-1"><circle cx="382" cy="200" r="6"/></g>
 <g class="orbiter orbiter-2"><circle cx="200" cy="58" r="5"/></g>
 <g class="orbiter orbiter-3"><circle cx="96" cy="200" r="4"/></g>
-<circle class="core" cx="200" cy="200" r="74"/>
-<text class="mono-text" x="200" y="203" text-anchor="middle" dominant-baseline="middle">AS</text>
-</svg></div>"""
+""" + ("" if photo else '<circle class="core" cx="200" cy="200" r="74"/>\n<text class="mono-text" x="200" y="203" text-anchor="middle" dominant-baseline="middle">AS</text>\n') + "</svg>" + img + "</div>"
 
 
 def page_home(ctx: dict) -> str:
@@ -313,7 +312,7 @@ def page_home(ctx: dict) -> str:
         '<div class="cta-row reveal">'
         f'<a class="btn btn-primary" href="projects.html">{e(p["cta_primary"])}{icon("arrow")}</a>'
         f'<a class="btn btn-ghost" href="contact.html">{icon("mail")}{e(p["cta_secondary"])}</a>'
-        "</div></div>" + monogram() + "</div></section>"
+        "</div></div>" + monogram("../" + site["photo"] if site.get("photo") else "", t["person"]["photo_alt"]) + "</div></section>"
     )
 
     stats_vals = ctx["stats"]

@@ -13,7 +13,7 @@ screenshots are in `docs/evidence/screenshots/` (`local-*` and `deployed-*`).
 
 ## 2. Test catalogue and results
 
-Results of the final run (release `v1.0`). L = local build, D = deployed site https://alikhansagat.free.nf.
+Results of the final run (release `v1.1`). L = local build, D = deployed site https://alikhansagat.free.nf.
 
 | Test | What is checked | Category | L | D |
 |---|---|---|---|---|

@@ -5,7 +5,7 @@ Information Systems student at KBTU. Built for *Software Engineering — TSIS #0
 
 - **Live:** https://alikhansagat.free.nf (InfinityFree, free subdomain, HTTPS)
 - **Vibe-coding platform:** Claude Code (desktop app) · model Claude Opus 5.5
-- **Release:** tag `v1.0`
+- **Release:** tag `v1.1`
 
 ## Features
 
@@ -13,7 +13,7 @@ Information Systems student at KBTU. Built for *Software Engineering — TSIS #0
 - Language switcher on every page → same page in the other language; choice remembered; root redirects by saved choice → browser language → English
 - Dark/light theme, animated aurora background, scroll reveal, card tilt/glow, counters — all disabled under `prefers-reduced-motion`
 - Accessible: skip link, landmarks, `aria-current`, keyboard menu (Esc closes), visible focus, labelled form with localized errors
-- Private by design: no cookies, analytics, CDNs or third-party requests; contact form opens the visitor's mail app (`mailto:`), nothing stored
+- Private by design: the site sets no cookies (the free host adds one technical `__test` cookie), no analytics, CDNs or third-party requests; contact form opens the visitor's mail app (`mailto:`), nothing stored
 - Strict security headers and CSP (`.htaccess`)
 
 ## Structure

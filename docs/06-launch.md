@@ -8,7 +8,7 @@
 | Hosting | InfinityFree free plan, account `if0_43622496`, free subdomain `alikhansagat.free.nf` |
 | HTTPS | InfinityFree system-wide certificate for free subdomains (Let's Encrypt); `.htaccess` HTTP→HTTPS redirect |
 | Repository | https://github.com/Alihansagat/personal-website (public) |
-| Release | Git tag `v1.0`; final commit id in `submission/04_Demo.txt` (`git rev-list -n 1 v1.0`) |
+| Release | Git tag `v1.1` (portrait photo added; `v1.0` = first full release); final commit id in `submission/04_Demo.txt` |
 | Earlier tags | `v0.1` first AI-generated output · `v0.2` first deployed prototype (checkpoint #3) |
 | Launch date | 2026-12-06 |
 | Deployment method | `python3 src/build.py` → `python3 tests/check_site.py` → zip contents of `site/` → InfinityFree File Manager → `htdocs` → **Upload & Unzip** (26 files). Alternative: `scripts/deploy_ftp.sh` |
@@ -23,6 +23,8 @@
    root redirected to `/ru/` (browser language Russian) over HTTPS.
 4. Ran the browser suite against the live URL, found the hosting anti-bot behaviour (D-03), applied the
    review fixes, re-uploaded, re-ran the suite (11/12, see `docs/04-testing.md` §3).
+5. Iteration 3: added the portrait photo, rebuilt, re-uploaded (Upload & Unzip), verified the Kazakh home page in Chrome
+   and re-ran the deployed suite.
 
 ## Post-deployment verification
 
