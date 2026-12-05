@@ -3,5 +3,5 @@ Software Engineering - TSIS #01 - Sagat Alikhan
 Source repository (complete source, README.md, AGENTS.md, diagram sources, licence):
 https://github.com/Alihansagat/personal-website
 
-Release: tag v1.1 (commit 61bfb4d5ff99b3ee1b21b799cb124914ab039a50)
-Archive: https://github.com/Alihansagat/personal-website/archive/refs/tags/v1.1.zip
+Release: tag v1.2 (commit cebfdcb55a580ba6ca8d3a85a224ca76bdb9739b)
+Archive: https://github.com/Alihansagat/personal-website/archive/refs/tags/v1.2.zip

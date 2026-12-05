@@ -6,8 +6,8 @@ Public HTTPS URL:     https://alikhansagat.free.nf
                        direct links: https://alikhansagat.free.nf/kk/  /ru/  /en/)
 
 Repository:           https://github.com/Alihansagat/personal-website  (public)
-Release tag:          v1.1
-Final commit:         61bfb4d5ff99b3ee1b21b799cb124914ab039a50
+Release tag:          v1.2
+Final commit:         cebfdcb55a580ba6ca8d3a85a224ca76bdb9739b
 Launch date:          2026-12-06
 
 Vibe-coding platform: Claude Code (Anthropic desktop app), model Claude Opus 5.5
