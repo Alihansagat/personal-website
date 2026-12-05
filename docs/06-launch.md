@@ -8,7 +8,7 @@
 | Hosting | InfinityFree free plan, account `if0_43622496`, free subdomain `alikhansagat.free.nf` |
 | HTTPS | InfinityFree system-wide certificate for free subdomains (Let's Encrypt); `.htaccess` HTTP→HTTPS redirect |
 | Repository | https://github.com/Alihansagat/personal-website (public) |
-| Release | Git tag `v1.1` (portrait photo added; `v1.0` = first full release); final commit id in `submission/04_Demo.txt` |
+| Release | Git tag `v1.2` (skills from GitHub; `v1.1` portrait + projects; `v1.0` first full release); final commit id in `submission/04_Demo.txt` |
 | Earlier tags | `v0.1` first AI-generated output · `v0.2` first deployed prototype (checkpoint #3) |
 | Launch date | 2026-12-06 |
 | Deployment method | `python3 src/build.py` → `python3 tests/check_site.py` → zip contents of `site/` → InfinityFree File Manager → `htdocs` → **Upload & Unzip** (27 files incl. portrait). Alternative: `scripts/deploy_ftp.sh` |
@@ -27,6 +27,7 @@
    and re-ran the deployed suite.
 6. Student review of the live site: Kazakh name corrected to «Алихан», SafeDeal and the parking-occupancy
    project added; rebuilt, re-uploaded, verified `/kk/projects.html` in Chrome, re-ran the deployed suite.
+7. Skills list rebuilt from GitHub evidence (5 groups); redeployed, verified `/en/projects.html`, deployed suite 11/12.
 
 ## Post-deployment verification
 

@@ -5,7 +5,7 @@ Information Systems student at KBTU. Built for *Software Engineering — TSIS #0
 
 - **Live:** https://alikhansagat.free.nf (InfinityFree, free subdomain, HTTPS)
 - **Vibe-coding platform:** Claude Code (desktop app) · model Claude Opus 5.5
-- **Release:** tag `v1.1`
+- **Release:** tag `v1.2`
 
 ## Features
 

@@ -84,7 +84,8 @@ def sub(agent):
 
 title = {0: ("E-1", "Planning", "Main session"), 1: ("E-2", "Requirements, design & clarification", "Main session"),
          2: ("E-4", "Deployment (InfinityFree account)", "Main session + Claude in Chrome"), 3: ("E-5", "Deployment, \"make it beautiful\"", "Main session + Claude in Chrome"),
-         4: ("E-9", "Student review: photo, Kazakh name, missing projects", "Main session + Claude in Chrome + gh CLI")}
+         4: ("E-9", "Student review: photo, Kazakh name, missing projects", "Main session + Claude in Chrome + gh CLI"),
+         5: ("E-10", "Student review: skills from GitHub", "Main session + gh CLI + Claude in Chrome")}
 md = ["# 03 · AI Evidence — exact prompts and complete responses",
       "Platform: **Claude Code** (Anthropic) desktop app · Model: **Claude Opus 5.5** (`claude-opus-5-5`) · Dates: 2026-12-05/06 · No paid subscription bought.",
       "Source: the app's own session export (`transcript.jsonl` + sub-agent transcripts), converted by `scripts/extract_ai_evidence.py`. "

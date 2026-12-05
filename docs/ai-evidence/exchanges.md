@@ -1046,8 +1046,103 @@ Debugging and refactoring. Test B-11 failed because of the deliberate 404; B-01 
 
 - `Bash` — Wait for final deployed test results
 
-- `mcp__ccd_session_mgmt__export_transcript` —
+- `mcp__ccd_session_mgmt__export_transcript` — 
+
+- `Bash` — Regenerate AI evidence from new export
+
+- `Bash` — Inspect mid-turn messages captured
+
+- `Bash` — Exclude task notifications and regenerate
+
+- `Bash` — Fix image label, rebuild both PDFs
+
+- `Bash` — Finalize cover, commit, tag v1.1, push
+
+
+Тег v1.1 поставлен. Обновляю 04_Demo.txt и 02_Source.txt и копирую всё в Downloads.
+
+- `Bash` — Update Demo/Source, push, copy deliverables
+
+- `SendUserFile` — 
+
+
+> **Status recap:** Сайт v1.1 на https://alikhansagat.free.nf: твоё фото, имя «Алихан» на казахском, добавлены SafeDeal и проект про парковку. Отчёт, AI Evidence и Demo пересобраны, лежат в Downloads/TSIS01_Sagat_Alikhan. Ручной тест с другим человеком ещё не проведён.
+
+Фото, имя «Алихан» и два новых проекта уже на живом сайте **https://alikhansagat.free.nf**. Обновлённые файлы для сдачи я отправил и скопировал в `Downloads/TSIS01_Sagat_Alikhan`.
+
+**Что изменилось:**
+- **Фото** стоит на главной внутри анимированной «орбиты». Я обрезал его так, чтобы остался только ты: люди на фоне и бейдж «STAFF Sultan» с чужим именем на публичном сайте не нужны. Скрытые данные файла (EXIF) удалены. Описание фото для незрячих есть на трёх языках.
+- **Имя на казахском** теперь везде «Алихан Сағат» / «Сағат Алихан Асхатұлы», исправлено в 15 местах.
+- **SafeDeal** добавлен как командный проект трёх студентов: эскроу-платформа на Django REST и Angular, со ссылкой на репозиторий.
+- **Проект про парковку** отдельного репозитория не имеет, он лежит в папке `Project_Parking` внутри Deep-Learning. Я добавил его как учебный проект по Deep Learning: YOLO11n на датасете CNRPark+EXT, на тесте mAP50 = 0.99. Цифры взяты из `model_metadata.json`, а не придуманы.
+- На главной теперь 7 проектов вместо 5, счётчик пересчитался сам.
+
+**Тесты:**
+- Статические проверки: 14 из 14.
+- Браузерные тесты на твоём компьютере: 11 из 11.
+- На живом сайте: 11 из 12. Не проходит только тест на работу без JavaScript: его не даёт пройти антибот-проверка хостинга, это ограничение описано в отчёте.
+
+**Релиз:** тег `v1.1`, коммит `61bfb4d`. Отчёт вырос до 38 страниц, AI Evidence до 31. В AI Evidence добавлен обмен E-9: твоё фото и три сообщения с правками дословно.
+
+Одно предупреждение: в README репозитория SafeDeal указаны студенческие ID всех трёх участников. Сайт теперь ведёт на этот README, а по правилам задания такие идентификаторы публиковать нельзя. Лучше убери их из README сам: это твой репозиторий, и в нём есть данные других людей.
+
+**Что осталось за тобой:**
+- ручной тест с другим человеком (`docs/04-testing.md`, §5);
+- проверить планы, описания предметов и казахский текст;
+- вписать обратную связь преподавателя;
+- перечитать рефлексию;
+- отправить письмо на kibo.kz.contact.01@gmail.com с темой `Software Engineering - TSIS #01 - Sagat Alikhan`.
+
+Пришли результаты ручного теста, и я пересоберу отчёт.
 
 ### My evaluation
 
 My own review of the live site found things the AI could not know: the correct Kazakh spelling of my name (it had used «Әлихан») and two missing projects. **Problems found by the AI:** my photo showed bystanders and an event badge with another person's name, so it cropped the photo to me only and removed the metadata. The parking project was not a separate repository; the AI found it as `Project_Parking` inside Deep-Learning and took the numbers from its `model_metadata.json` instead of guessing. **Verified:** the live `/kk/projects.html` shows both new projects and the title «Жобалар — Алихан Сағат»; tests re-run (`docs/04-testing.md`).
+
+## E-10 · Student review: skills from GitHub
+
+**Tool:** Claude Code — Main session + gh CLI + Claude in Chrome · Claude Opus 5.5
+
+### Prompt (student, verbatim)
+
+> Языки программирования у меня больше поидее, можешь через гитхаб посмотреть какими языками я пользуюсь и пользовался и знаю и в свшке тоже написано же и тэков тоже много же на самом то деле
+
+### Response (verbatim text + tool calls)
+
+- `Bash` — Collect languages per repo and profile README
+
+- `Bash` — Check how skills groups are rendered
+
+- `Bash` — View skill group rendering and grid CSS
+
+- `Bash` — List available icon names
+
+- `Bash` — Expand skills to five evidence-based groups
+
+- `Bash` — Update meta descriptions, log change, run tests
+
+- `Bash` — Screenshot the new skills section
+
+
+Навыки расширены до 5 групп (36 технологий), тесты проходят. Проверяю, как это выглядит.
+
+- `Read` — <scratch>
+
+- `Bash` — Commit skills update and rezip
+
+- `Chrome.browser_batch` — navigate; computer; find
+
+- `Chrome.browser_batch` — Opens Upload & Unzip dialog; computer; file_upload; Uploads and extracts site.zip with new skills into htdocs; computer; navigate; computer; find
+
+
+Новые навыки уже на сайте. Запускаю финальный тест живого сайта и пересобираю отчёт.
+
+- `Bash` — Run deployed tests after skills update
+
+- `Bash` — Record E-10 and bump docs to v1.2
+
+- `mcp__ccd_session_mgmt__export_transcript` —
+
+### My evaluation
+
+Useful. The AI read all 55 slides and turned them into a task list. It said clearly which steps I must do myself (CAPTCHA, passwords, manual testing, sending the e-mail) and did not offer to fake them. It asked for facts instead of inventing them. **Problem found:** none. **Verified:** I compared its list with the 8 tasks and the submission package in the PDF (slides 17–33, 43–44).0
